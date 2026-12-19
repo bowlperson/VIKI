@@ -12,7 +12,9 @@ const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+(req.u
  await page.evaluate(()=>{window.showDirectoryPicker=()=>navigator.storage.getDirectory();});
  await page.locator('#chooseBackupFolderButton').click();
  const names=()=>page.evaluate(async()=>{const h=await navigator.storage.getDirectory(),names=[];for await(const n of h.keys())if(n.endsWith('.json'))names.push(n);return names;});
- await page.waitForFunction(async()=>{const h=await navigator.storage.getDirectory();let count=0;for await(const n of h.keys())if(n.endsWith('.json'))count++;return count===1;});
+ // A directory entry can appear before the file is closed and verified.
+ const waitForSave=()=>page.waitForFunction(()=>JSON.parse(localStorage.getItem('viki_backup_preferences_v1')||'{}').lastCheck>0);
+ await waitForSave();
  const first=(await names())[0];assert.match(first,/^viki-backup-.*\.json$/);
  const exported=await page.evaluate(async name=>JSON.parse(await(await(await navigator.storage.getDirectory()).getFileHandle(name)).getFile().then(f=>f.text())),first);
  assert.equal(exported.schemaVersion,1);assert.ok(Array.isArray(exported.viki_inventory_v2));assert.ok(exported.exportedAt);
@@ -22,8 +24,11 @@ const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+(req.u
  assert.equal((await names()).length,1,'unchanged weekly check does not make another file');
  // Change the inventory, then let the startup weekly check create an automatic copy.
  await page.evaluate(async()=>{const state=await VikiStorage.load();state.inventory=[{id:'backup-milk',name:'milk',quantity:2,category:'dairy',location:'fridge',shelfLife:7,addedDate:new Date().toISOString()}];await VikiStorage.save(state);const p=JSON.parse(localStorage.getItem('viki_backup_preferences_v1'));p.lastCheck=0;localStorage.setItem('viki_backup_preferences_v1',JSON.stringify(p));});
- await page.reload();await page.waitForFunction(async()=>{const h=await navigator.storage.getDirectory();let n=0;for await(const name of h.keys())if(name.startsWith('viki-weekly-'))n++;return n===1;});
- assert.equal((await names()).length,2);
+ await page.reload();await waitForSave();
+ const saved=await names();
+ assert.equal(saved.length,2);
+ assert.ok(saved.includes(first));
+ assert.equal(saved.filter(name=>name.startsWith('viki-weekly-')).length,1);
  const size=await page.evaluate(()=>new TextEncoder().encode(JSON.stringify(getBackupPayload())).length);assert.ok(size<20_000,'small inventory backups remain compact');
  await page.evaluate(async()=>{const payload=getBackupPayload();payload.modelSettings={};validateImportPayload(payload);await applyImportedData(payload);});
  assert.equal(await page.evaluate(()=>localStorage.getItem('viki_no_llm')),'true','restoring an automatic backup keeps the safe offline default');

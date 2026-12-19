@@ -68,14 +68,16 @@ window.VikiStock = (() => {
         report('Added · new totals', [...new Set(added)]);
     }
 
-    function row(item, link = false) {
+    function row(item, link = false, editable = true) {
         const el = node(link ? 'div' : 'button', 'stock-row loc-' + item.location);
         const identity = node('span','stock-label');
-        const title = node(link ? 'button' : 'strong','stock-name',item.name);
+        const title = node(link && editable ? 'button' : 'strong','stock-name',item.name);
         const target = link ? title : el;
-        target.type = 'button';
-        target.setAttribute('aria-label', 'Edit ' + item.name);
-        target.onclick = () => edit(item.id);
+        if (editable) {
+            target.type = 'button';
+            target.setAttribute('aria-label', 'Edit ' + item.name);
+            target.onclick = () => edit(item.id);
+        }
         const detail = node('span','stock-detail');
         detail.append(node('span','stock-place',item.location),
             document.createTextNode(' · ' + (item.openedAt ? 'Opened · ' : '') + item.category));
@@ -93,18 +95,27 @@ window.VikiStock = (() => {
         if (item.favorite) title.append(' ★');
         return el;
     }
-    function report(label, items) {
-        const chat = document.getElementById('chatArea');
+    function receipt(label,rows,editable) {
         const block = node('section','message stock-report');
         block.append(node('h3','',label));
-        const live = new Map(getExpiringItems().map(i => [i.id,i]));
-        for (const item of items) {
-            const current = live.get(item.id);
-            if (current) block.append(row(current,true));
-            else block.append(node('p','depleted',item.name + ' · Used all'));
+        const ids = editable && new Set(getInventory().map(i=>i.id));
+        for (const item of rows) {
+            if (item.depleted) block.append(node('p','depleted',item.name + ' · Used all'));
+            else block.append(row(item,true,editable && ids.has(item.id)));
         }
-        chat.append(block);
-        chat.scrollTop = chat.scrollHeight;
+        return block;
+    }
+
+    function report(label, items) {
+        const live = new Map(getExpiringItems().map(i => [i.id,i]));
+        const rows = items.map(item => {
+            if (!live.has(item.id)) return {name:item.name,depleted:true};
+            const {id,name,location,category,quantity,unit,daysLeft,shelfLife,openedAt,favorite} = live.get(item.id);
+            return {id,name,location,category,quantity,unit,daysLeft,shelfLife,openedAt,favorite};
+        });
+        document.getElementById('chatArea').append(receipt(label,rows,true));
+        VikiChat.record({type:'report',text:label,rows});
+        VikiChat.scrollToLatest();
     }
 
     function edit(itemId) {
@@ -144,7 +155,7 @@ window.VikiStock = (() => {
         f.days.value = original.sealedDays || original.shelfLife;
         f.opened.checked = !!original.openedAt;
         f.openedAt.value = original.openedAt ? formatDateTimeLocal(original.openedAt) : now;
-        const base = key(original.name.split(':')[0]);
+        const base = key(original.name.split(/[:;]/)[0]);
         f.openDays.value = original.openDays || VikiFoods.opened[base] || VikiFoods.opened[getAssetInfo(base).presetName] || '';
         const output = form.querySelector('output');
         function preview() {
@@ -246,7 +257,7 @@ window.VikiStock = (() => {
         form.onsubmit = e => {
             e.preventDefault();
             const food = key(f.food.value);
-            if (!food || ['__proto__','prototype','constructor'].includes(food) || /[():,]/.test(food) ||
+            if (!food || ['__proto__','prototype','constructor'].includes(food) || /[():;,]/.test(food) ||
                 !f.category.value.trim() || (food !== name && Object.hasOwn(db,food))) {
                 form.querySelector('output').textContent = 'Enter a unique food name and a category.';
                 return;
@@ -261,5 +272,5 @@ window.VikiStock = (() => {
         document.body.append(dialog);
         dialog.showModal();
     }
-    return {upgrade,timeline,insert,publish,report,row,edit,editPreset};
+    return {upgrade,timeline,insert,publish,report,receipt,row,edit,editPreset};
 })();

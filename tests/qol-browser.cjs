@@ -28,7 +28,7 @@ const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.js
         const send = () => input.press('Enter');
         assert.equal(await page.locator('#vikiCommandGuide,#micButton,#registryLockButton,#speechEnabled,#wakeWordEnabled').count(),0);
         assert.ok(await page.evaluate(()=>Object.keys(getAssetDatabase()).length > 700));
-        for (const bad of ['add ()','add (Milk, )','add (Milk,Eggs)','add (Milk Eggs)','add (Milk -0)','add (Milk -x)','move (Milk, Eggs) to (Freezer)']) {
+        for (const bad of ['add ()','add (Milk, )','add (Milk,,Eggs)','add (Milk Eggs)','add (Milk .0)','add (Milk .x)','add (Milk.1.5)','move (Milk, Eggs) to (Freezer)']) {
             await cmd(bad);
             assert.equal(await input.getAttribute('aria-invalid'),'true',bad);
             assert.deepEqual(await inventory(),[]);
@@ -39,10 +39,12 @@ const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.js
         assert.equal(await input.inputValue(),'add ()');
         await cmd('add');
         await type('Milk: Shamrock ');
-        assert.match(await menu.innerText(),/Add unit number/);
-        await type('x');
-        assert.equal(await input.inputValue(),'add (Milk: Shamrock -)');
-        await type('2, American Cheese: Kraft-5, Milk: Chocolate 2%');
+        assert.equal(await input.inputValue(),'add (Milk: Shamrock )');
+        await type('.2,');
+        assert.equal(await input.inputValue(),'add (Milk: Shamrock .2, )');
+        assert.equal(await input.getAttribute('aria-invalid'),'false');
+        await type(' American Cheese: Kraft.5,Milk: Chocolate 2%');
+        assert.equal(await input.inputValue(),'add (Milk: Shamrock .2, American Cheese: Kraft.5, Milk: Chocolate 2%)');
         await input.press('ArrowRight');
         await type(' f 2 d ');
         assert.match(await input.inputValue(),/From \(2\) days ago$/);

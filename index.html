@@ -1190,8 +1190,10 @@
         </div>
 
         <div class="main-content">
-            <div class="terminal-output" id="chatArea">
-                <div id="vikiBootMessages"></div>
+            <div class="terminal-output" id="chatScroll">
+                <button type="button" id="historyToggle" aria-controls="chatHistory" aria-expanded="false" hidden>↑ Show History</button>
+                <section id="chatHistory" aria-label="Previous conversations" hidden></section>
+                <div id="chatArea"></div>
             </div>
             <div class="typing-indicator" id="typingIndicator">
                 Processing request<span class="cursor"></span>
@@ -1275,7 +1277,7 @@
                 </section>
                 <section class="settings-section rules-section">
                     <div class="config-title">// TAGS &amp; PRESET INFO</div>
-                    <div class="logic-note">Use the name before a colon to match a preset. Estimates assume proper storage. Follow the package date and instructions first.</div>
+                    <div class="logic-note">Use the name before a semicolon or colon to match a preset. Estimates assume proper storage. Follow the package date and instructions first.</div>
                     <input id="presetSearch" class="config-input" type="search" placeholder="Find a preset" aria-label="Find a preset">
                     <div role="status" id="presetStatus"></div>
                     <div id="presetList"></div>
@@ -1423,6 +1425,7 @@
     <script src="viki-inbox.js"></script>
     <script src="mobile-ui.js"></script>
     <script src="viki-terminal.js"></script>
+    <script src="viki-chat.js"></script>
     <script>
         // --- CONFIGURATION ---
         const VENICE_API_URL = 'https://api.venice.ai/api/v1/chat/completions';
@@ -2399,7 +2402,7 @@
             renderInventory();
             checkExpiringItems();
             updateDeviceDateTime();
-            renderBootMessages();
+            await VikiChat.init();
             initStorageMode();
             VikiMobile.init();
             VikiTerminal.init();
@@ -2697,20 +2700,6 @@
             }
         }
 
-        function renderBootMessages() {
-            const container = document.getElementById('vikiBootMessages');
-            if (!container) return;
-
-            const messages = VIKI_PERSONALITY.bootMessages.map(message => {
-                const messageEl = document.createElement('div');
-                messageEl.className = 'message assistant';
-                VikiTerminal.render(messageEl,message,'assistant');
-                return messageEl;
-            });
-
-            container.replaceChildren(...messages);
-        }
-
         function getDeviceNow() {
             return new Date();
         }
@@ -2780,7 +2769,7 @@
         function getAssetInfo(name) {
             const favorite = getFavoriteRules()[normalizeItemName(name)];
             if (favorite?.days) return { ...favorite, customFavorite: true, presetMatched: true };
-            const key = name.split(':')[0].trim().toLowerCase();
+            const key = name.split(/[:;]/)[0].trim().toLowerCase();
             const db = getAssetDatabase();
             const normalized = normalizeItemName(key);
             const match = Object.hasOwn(db, key) ? key : presetIndex.get(normalized);
@@ -3169,14 +3158,10 @@
             msg.className = `message ${renderedType}`;
 
             const safeText = String(text).replace(/\^/g, '');
-            if(window.VikiTerminal){VikiTerminal.render(msg,safeText,renderedType);chatArea.appendChild(msg);chatArea.scrollTop=chatArea.scrollHeight;return;}
-            safeText.split('\n').forEach((line, idx) => {
-                if (idx > 0) msg.appendChild(document.createElement('br'));
-                msg.appendChild(document.createTextNode(line));
-            });
-
+            VikiTerminal.render(msg,safeText,renderedType);
             chatArea.appendChild(msg);
-            chatArea.scrollTop = chatArea.scrollHeight;
+            VikiChat.record({type:renderedType,text:safeText});
+            VikiChat.scrollToLatest();
         }
 
         function showTyping(show) {
@@ -3482,7 +3467,7 @@
         }
 
         function saveResolvedPreset(name, info) {
-            const normalized = name.split(':')[0].trim().toLowerCase();
+            const normalized = name.split(/[:;]/)[0].trim().toLowerCase();
             addAssetToDatabase(normalized, {
                 days: Math.max(1, Math.round(Number(info.days))),
                 category: normalizeItemName(info.category) || 'general',
@@ -3528,7 +3513,7 @@
             const unresolved = [];
             for (const entry of missing) {
                 try {
-                    const base = entry.item.split(':')[0].trim();
+                    const base = entry.item.split(/[:;]/)[0].trim();
                     if (!getAssetInfo(base).presetMatched && !isLLMDisabled()) await getPoweredPreset({item:base,location:entry.location});
                     const info = getAssetInfo(base);
                     if (info.presetMatched) entry.resolvedInfo = info;

@@ -1,7 +1,7 @@
 // Examples fill the composer without executing. Only variable text is boxed.
 window.VikiHelp = (() => {
     const commands = [
-        ['add (Milk: Shamrock -2, American Cheese: Kraft -5, Milk: Chocolate 2%)','Separate items with a comma and space. Brand and quantity are optional.'],
+        ['add (Cookies; Chocolate Chip.4, Milk, Eggs)','Use a comma between foods. Add a flavor after ; and type .4 for four units.'],
         ['add (Eggs) From (2) days ago','Use days or weeks. The date applies to the whole list.'],
         ['move (Bread) to (Freezer)','Choose one item and a different location.'],
         ['used (Milk) (2)','For a single unit, just select the item.'],
@@ -30,8 +30,8 @@ window.VikiHelp = (() => {
             for (const match of example.matchAll(pattern)) {
                 const boxed=!!match[1];
                 button.append(example.slice(last,match.index)+(boxed?'(':''));
-                for (const part of (match[1]||match[0]).split(/(, |: | -)/)) {
-                    if (/^(, |: | -)$/.test(part)) button.append(part);
+                for (const part of (match[1]||match[0]).split(/(, |; |: |\.)/)) {
+                    if (/^(, |; |: |\.)$/.test(part)) button.append(part);
                     else {
                         const code=document.createElement('code');
                         code.textContent=part;
@@ -49,7 +49,7 @@ window.VikiHelp = (() => {
             guide.append(row);
         }
         chat.append(guide);
-        chat.scrollTop=guide.offsetTop;
+        guide.scrollIntoView({block:'start'});
     }
     return {showGuide};
 })();

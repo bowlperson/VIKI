@@ -63,7 +63,7 @@ window.VikiFoods = (() => {
     const baking = group('cupboard','baking');
     baking(180,'flour|all purpose flour|all-purpose flour|bread flour|cake flour|cornmeal|pancake mix|cake mix|brownie mix|baking powder|baking soda|yeast|dry yeast|chocolate chips|shredded coconut');
     baking(365,'sugar|white sugar|brown sugar|powdered sugar|icing sugar|cornstarch|corn starch|cocoa|cocoa powder|vanilla extract|vanilla|gelatin|molasses');
-    group('cupboard','snacks')(60,'chips|potato chips|tortilla chips|pretzels|crackers|graham crackers|popcorn|cookies|biscuits|chocolate|dark chocolate|candy|granola bars|protein bars|nuts|mixed nuts|peanuts|almonds|cashews|pistachios|walnuts|pecans|sunflower seeds|chia seeds|pumpkin seeds|trail mix|raisins|dried fruit|dates|dried cranberries|beef jerky|jerky|fruit snacks|marshmallows');
+    group('cupboard','snacks')(60,'chips|potato chips|tortilla chips|pretzels|crackers|graham crackers|popcorn|cookies|pop tart|pop-tart|biscuits|chocolate|dark chocolate|candy|granola bars|protein bars|nuts|mixed nuts|peanuts|almonds|cashews|pistachios|walnuts|pecans|sunflower seeds|chia seeds|pumpkin seeds|trail mix|raisins|dried fruit|dates|dried cranberries|beef jerky|jerky|fruit snacks|marshmallows');
     group('cupboard','drinks')(90,'coffee|ground coffee|coffee beans|instant coffee|tea|tea bags|green tea|black tea|hot chocolate|water|bottled water|sparkling water|seltzer|soda|cola|diet soda|energy drinks|sports drinks|beer|wine|protein powder');
     group('fridge','drinks')(7,'juice|orange juice|apple juice|cranberry juice|grape juice|lemonade|iced tea|cold brew|kombucha|smoothie|apple cider|fruit juice|carrot juice|coconut water',3);
     const frozen = group('freezer','frozen');

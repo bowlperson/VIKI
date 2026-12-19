@@ -2,11 +2,11 @@
 
 VIKI tracks household groceries by batch, quantity, location and estimated time remaining. The Android app runs the mobile interface in a bundled WebView and saves inventory locally in SQLite.
 
-## QOL preview · 0.5.0-beta
+## QOL preview · 0.5.1-beta
 
-[Download VIKI QOL](downloads/viki-qol.apk) · [SHA-256](downloads/viki-qol.apk.sha256)
+[Download VIKI](downloads/viki-qol.apk) · [SHA-256](downloads/viki-qol.apk.sha256)
 
-This debug-signed preview installs as `dev.viki.app.qol` alongside VIKI Beta. Each app has separate storage. To try your current inventory, export JSON from the original app and import it in **VIKI QOL → Settings → Storage**. Import replaces the preview’s local data. Keep the original app installed. The previous beta APK is unchanged.
+Install this APK over VIKI QOL to keep your inventory. The launcher name is now **VIKI**. The debug-signed preview keeps the same package ID (`dev.viki.app.qol`) and signing certificate. If you still use the original VIKI Beta, it has separate storage. Export JSON there and import it in **VIKI → Settings → Storage**. Import replaces the preview’s local data.
 
 ## Chat
 
@@ -14,7 +14,8 @@ Type **add** and press Enter, or type **move** or **used** followed by Space. Ta
 
 | Example | Result |
 | --- | --- |
-| `add (Milk: Shamrock -2, American Cheese: Kraft-5, Milk: Chocolate 2%) From (2) days ago` | Stores three distinct products with quantities 2, 5 and 1. The date applies to every item. |
+| `add (Cookies; Chocolate Chip.4, Milk, Eggs)` | Adds four chocolate chip cookies, one milk and one batch of eggs. |
+| `add (Milk: Shamrock.2, American Cheese: Kraft.5, Milk: Chocolate 2%) From (2) days ago` | Stores three distinct products with quantities 2, 5 and 1. The date applies to every item. |
 | `add (Eggs) From (1) week ago` | Starts the countdown a week earlier. |
 | `move (Milk: Shamrock) to (Freezer)` | Moves one selected batch. The current location is disabled. |
 | `used (Milk: Shamrock) (1)` | Deducts one unit. For a batch of one, omit the count. |
@@ -23,9 +24,13 @@ Type **add** and press Enter, or type **move** or **used** followed by Space. Ta
 | `Full inventory` | Shows all batches, soonest first. |
 | `VIKI add two milks and move bread to the freezer` | Requests a powered proposal. Review it and reply CONFIRM or CANCEL. |
 
-Separate foods with a comma and one space. Before the colon, use the food name from the preset. After the colon, enter a brand or flavor. To add a count, press Space after the item and type a number after the dash. Select **Continue name** for a longer label. Tap **From…** or type **F** after the closing parenthesis and press Space. Enter a number, Space, **d** or **w**, then Space.
+Type a comma between foods. VIKI adds the space for you. Put the preset name first and separate the brand or flavor with `;` or `:`. Type a period followed by the count, as in `Chocolate Chip.4` or `Chocolate Chip .4`. Omit the count for one unit.
+
+To backdate the batch, tap **From…** or type **F** after the closing parenthesis and press Space. Enter a number, Space, **d** or **w**, then Space.
 
 Preset additions save immediately. Missing foods prompt for shelf life in offline mode. With powered mode enabled, VIKI can request the missing details. Review unfamiliar foods before saving. Use the underlined names in completed results to edit a batch. Pending proposals have no edit links.
+
+VIKI greets you once every 12 hours. Reopening sooner resumes the current conversation. Scroll above the next greeting and tap **↑ Show History** to read earlier conversations. Chat stays on this device for seven days and is excluded from backups and cloud sync. Archived messages are read-only.
 
 ## Assets and presets
 
@@ -33,7 +38,7 @@ Tap any row to edit the name, count, unit, location, category, date, shelf life,
 
 Check **Opened** to track an individual package. Review the opening time and use-within days before saving. VIKI separates one opened unit from the sealed quantity and uses the earlier of the original deadline and the opening deadline. The same estimate drives inventory, reports and alerts.
 
-**Settings → Advanced → Tags & Preset Info** searches 789 built-in grocery names by food, category or location. Tap a match to edit it. Changes apply to future additions. Backups store customizations and exclusions, with the base catalog supplied by the app.
+**Settings → Advanced → Tags & Preset Info** searches 791 built-in grocery names by food, category or location. Tap a match to edit it. Changes apply to future additions. Backups store customizations and exclusions, with the base catalog supplied by the app.
 
 Planning references include [USDA FoodKeeper](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app) and the [cold food storage chart](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts). The catalog groups similar foods and uses editable estimates, including conservative reminders for dairy where guidance depends on a package date. Follow package instructions and safe temperature guidance. A countdown cannot establish that food is safe.
 

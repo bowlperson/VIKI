@@ -274,3 +274,17 @@ body.viki-modern::before{display:none}
 #presetList {max-height:34dvh;overflow-y:auto;overscroll-behavior:contain;margin-bottom:10px}
 .viki-modern .preset-result {display:flex;width:100%;padding:8px 0;align-items:center;justify-content:space-between;gap:8px;background:transparent;border:0;border-bottom:1px solid var(--border-color);text-align:left;color:var(--terminal-fg);font-size:.88rem;overflow-wrap:anywhere}
 .preset-result span {color:var(--location-color);font-size:.75rem;text-align:right}
+
+/* Earlier conversations sit above the current viewport. */
+#chatArea {min-height:100%;display:flow-root}
+#chatScroll {overscroll-behavior-y:contain;overflow-anchor:none}
+#historyToggle {
+    display:block;position:sticky;top:0;z-index:2;width:100%;background:var(--terminal-bg);
+    color:var(--secondary-accent);font-size:.82rem;font-weight:600;border:0;
+    border-bottom:1px solid var(--border-color);cursor:pointer;
+}
+#chatHistory {padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--border-color)}
+#chatHistory time {display:block;padding:14px 4px;color:var(--muted);font-size:.78rem;text-align:center}
+.viki-modern #chatScroll {padding-top:0}
+#chatArea {padding-top:16px}
+#historyToggle[aria-expanded=false] {position:static}

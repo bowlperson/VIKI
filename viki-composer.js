@@ -10,7 +10,6 @@ window.VikiComposer = (() => {
 
     function parseAdd(text) {
         const clean = text.trim().replace(/[.!?]+$/,'');
-        requireThat(!/,(?! [^\s,])/.test(clean), 'Use a comma and one space between items.');
         const match = clean.match(/^add\s*\(([^()]*)\)(.*)$/i);
         if (!match) {
             requireThat(!/[()]/.test(clean), 'Use add (Milk, Eggs) From (2) days ago');
@@ -31,15 +30,17 @@ window.VikiComposer = (() => {
             addedDate = dated.addedDate;
         }
         const list = inside.addedDate ? inside.text.slice(4) : match[1];
-        return list.split(', ').map(part => {
-            const unit = part.trim().match(/^(.*?)(?:\s*-(\d+))?$/);
-            const item = unit[1].trim();
-            const quantity = Number(unit[2] ?? 1);
-            requireThat(item && !/[-:]$|^[:-]|\s-\s*|--|(?:-\d+[^%\d])/.test(item) &&
-                item.split(':').length <= 2 && /[\p{L}]/u.test(item.split(':')[0]), 'Enter a food, optionally followed by : Brand and -2.');
+        return list.split(',').map(part => {
+            const [rawName, count] = part.trim().match(/^(.*?)(?:\s*\.(\d+))?$/).slice(1);
+            const item = rawName.trim();
+            const quantity = Number(count ?? 1);
+            const [food, variant, extra] = item.split(/[:;]/);
+            requireThat(item && !/[.]|\s-\s*|--|-\d+$/.test(item) && extra === undefined &&
+                (variant === undefined || variant.trim()) && /[\p{L}]/u.test(food),
+                'Enter a food, optionally followed by ; Flavor and .4 for quantity.');
             requireThat(Number.isSafeInteger(quantity) && quantity > 0, 'Use a positive whole number.');
             // Reject two recognizable foods accidentally joined by a space.
-            const prefix = item.split(':')[0].trim();
+            const prefix = food.trim();
             if (!getAssetInfo(prefix).presetMatched) {
                 const words = prefix.split(/\s+/);
                 for (let n=1;n<words.length;n++) {
@@ -88,7 +89,7 @@ window.VikiComposer = (() => {
         requireThat(!isLLMDisabled(), 'VIKI needs powered mode. Turn off NO_LLM in Settings and configure a provider.');
         const snapshot = JSON.stringify(getInventory());
         const items = JSON.parse(snapshot);
-        const payload = await callAI('Plan inventory commands. Use modify_item with location for moves. Preserve brand after a colon. Include only requested changes. Request: ' + text,
+        const payload = await callAI('Plan inventory commands. Use modify_item with location for moves. Preserve brand after a semicolon or colon. Include only requested changes. Request: ' + text,
             {apply:false,disableWebSearch:true,currentFacts:''});
         if (!payload.actions.length) return addMessage(payload.message,'powered');
         const commands = [], touched = new Set();
@@ -104,7 +105,7 @@ window.VikiComposer = (() => {
                 requireThat(typeof resolvedInfo.category === 'string' && Number.isSafeInteger(qty),'Invalid addition.');
                 const item = VikiStock.insert(items,{item:name,quantity:qty,location,addedDate:action.addedDate,resolvedInfo});
                 touched.add(item);
-                commands.push(`add (${name} -${qty}) · ${item.location} · ${item.category} · ${item.shelfLife} days · ${new Date(item.addedDate).toLocaleDateString()}`);
+                commands.push(`add (${name}.${qty}) · ${item.location} · ${item.category} · ${item.shelfLife} days · ${new Date(item.addedDate).toLocaleDateString()}`);
                 rewards++;
                 continue;
             }
@@ -209,10 +210,8 @@ window.VikiComposer = (() => {
         const option = (label,apply,disabled=false) => choices.push({label,apply,disabled});
         if (verb === 'add') {
             if (second) option('Number of days or weeks');
-            else if (inside && /-\d*$/.test(part)) {
-                option('Add unit number');
-                if (part.endsWith('-')) option('Continue name',()=>replaceLeft(c,1,''));
-            } else if (inside && part.trim() && c.right === ')' && !part.endsWith(':')) {
+            else if (inside && part.endsWith('.')) option('Enter quantity');
+            else if (inside && part.trim() && c.right === ')' && !/[:;]$/.test(part)) {
                 option('From…',()=>set(value+' From ()', value.length+7));
             } else if (!inside && /\)\s*f(?:r(?:o(?:m)?)?)?$/i.test(left)) {
                 option('From',()=>set(left.slice(0,left.lastIndexOf(')')+1)+' From ()',left.lastIndexOf(')')+8));
@@ -245,10 +244,6 @@ window.VikiComposer = (() => {
         }
         return choices;
     }
-    function replaceLeft(c,n,replacement,skip=0) {
-        const head = c.left.slice(0,c.pos-n) + replacement;
-        set(head+c.right,head.length+skip);
-    }
     function space(c) {
         if (/^(add|move|used?)$/i.test(c.value)) { start(c.value); return true; }
         const choices = options(c).filter(o=>o.apply && !o.disabled);
@@ -266,21 +261,15 @@ window.VikiComposer = (() => {
             return true;
         }
         if (!c.inside && choices.length===1) { choices[0].apply();return true; }
-        if (c.inside && c.right.startsWith(')') && c.part && !c.part.endsWith(':')) {
-            const units = c.part.match(/\s*-(\d*)$/);
-            if (units) {
-                if (units[1] === '0') return true;
-                replaceLeft(c,units[1] === '1' || !units[1] ? units[0].length : 0,'',1);
-                return true;
-            }
-            // Let a known multi-word name continue without entering unit mode.
-            const start = c.part.toLowerCase() + ' ';
-            if (c.part.includes(':') || !Object.keys(getAssetDatabase()).some(n=>n.startsWith(start))) {
-                replaceLeft(c,0,' -');
-                return true;
-            }
-        }
-        return false;
+        // A keyboard may also supply a space after our comma.
+        return c.inside && /, $/.test(c.left);
+    }
+
+    function comma(c) {
+        // Insert at the caret, or just inside the first closing parenthesis.
+        const pos = c.inside ? c.pos : c.value.indexOf(')');
+        const head = c.value.slice(0,pos).trimEnd() + ', ';
+        set(head + c.value.slice(pos).trimStart(),head.length);
     }
 
     function intercept(e) {
@@ -307,31 +296,14 @@ window.VikiComposer = (() => {
         if (ch===' ' && space(c)) {e.preventDefault();return;}
         if (ch===')' && c.right.startsWith(')')) { e.preventDefault();set(c.value,c.pos+1);return; }
         if (ch==='(' && c.inside && !c.field) {e.preventDefault();return;}
-        if (c.verb==='add' && c.inside && !c.second) {
-            if (ch===',' && /\s*-\d*$/.test(c.part)) {
-                e.preventDefault();
-                const end = c.part.match(/\s*-(\d*)$/);
-                replaceLeft(c,!end[1] || end[1]==='1' ? end[0].length : 0,',');
-                return;
-            }
-            if (ch==='%' && / -\d+$/.test(c.part)) {
-                e.preventDefault();
-                const number = c.part.split('-').pop();
-                replaceLeft(c,number.length+1,number+'%');
-                return;
-            }
-            if (/-\d*$/.test(c.part) && !/^\d+$/.test(ch)) {
-                if (ch==='-' || / -\d*$/.test(c.part) || /-\d+$/.test(c.part)) e.preventDefault();
-            }
+        if (c.verb==='add' && c.first && !c.second && ch===',') {
+            e.preventDefault();
+            comma(c);
+            return;
         }
         if (c.second && c.verb==='add' && !/^\d+$/.test(ch)) e.preventDefault();
         if (c.second && c.verb==='move' && !places.some(p=>p.toLowerCase().startsWith((c.field+ch).toLowerCase()))) e.preventDefault();
         if (c.second && c.verb!=='add' && c.verb!=='move' && !/^(?:\d*|a|al|all)$/i.test(c.field+ch)) e.preventDefault();
-        if (!c.inside && c.first && c.verb==='add' && ch===',') {
-            e.preventDefault();
-            const pos = c.value.indexOf(')');
-            set(c.value.slice(0,pos)+','+c.value.slice(pos),pos+1);
-        }
     }
     function paint() {
         const c = context();
@@ -340,8 +312,12 @@ window.VikiComposer = (() => {
         if (c.verb && !pendingQuestions && !invalid && !c.first && /[()]/.test(c.value)) invalid = 'Check the parentheses.';
         if (c.verb && c.first && !pendingQuestions && !invalid) {
             if (c.verb==='add') {
-                try { parseAdd(c.first[0]); } catch (e) {invalid = e.message;}
-                if (c.second || /-\d*$/.test(c.part) || (!c.inside && choices.length)) invalid = '';
+                // Ignore just the unfinished boundary while composing. Send
+                // always validates the original, complete command.
+                const draft = c.first[0].replace(/(?:,\s*|[;:.])\)$/, ')');
+                if (draft !== 'add ()') {
+                    try { parseAdd(draft); } catch (e) {invalid = e.message;}
+                }
                 if (!c.inside && !choices.length && c.value.slice(c.first[0].length).trim()) {
                     try { parseAdd(c.value); } catch (e) {invalid = e.message;}
                 }
@@ -361,9 +337,9 @@ window.VikiComposer = (() => {
             mirror.append(span);
         };
         let offset = 0, inSlot = false;
-        const tokens = c.verb ? c.value.split(/([(),:]|\b(?:add|from|to|ago|move|use|used|weeks?|days?)\b|\d+| -)/i) : [c.value];
+        const tokens = c.verb ? c.value.split(/([(),:;.]|(?<=[(,;:])\s+|\s+(?=[),:;.])|\b(?:add|from|to|ago|move|use|used|weeks?|days?)\b|\d+)/i) : [c.value];
         for (const token of tokens) {
-            const cls = /^[(),:]$/.test(token) ? 'syntax' : /^\d+$/.test(token) ? 'literal' : inSlot ? 'slot' : 'keyword';
+            const cls = /^\s+$/.test(token) ? 'gap' : /^[(),:;.]$/.test(token) ? 'syntax' : /^\d+$/.test(token) ? 'literal' : inSlot ? 'slot' : 'keyword';
             if (token==='(') inSlot=true;
             if (token===')') inSlot=false;
             if (!caret.parentNode && c.pos<=offset+token.length) {
@@ -417,16 +393,17 @@ window.VikiComposer = (() => {
         });
         input.addEventListener('input',e=>{
             error='';
-            // Some Android keyboards commit a space as a composition update,
+            // Some Android keyboards commit a separator as a composition update,
             // or send non-cancelable beforeinput. Replay that boundary once.
             if (prior && !pendingQuestions && !e.isComposing && prior.start===prior.end &&
-                /^(?:add|move|used?)\b/i.test(prior.value) && e.data===' ' &&
-                input.value===prior.value.slice(0,prior.start)+' '+prior.value.slice(prior.start)) {
+                /^(?:add|move|used?)\b/i.test(prior.value) && (e.data===' ' || e.data===',') &&
+                input.value===prior.value.slice(0,prior.start)+e.data+prior.value.slice(prior.start)) {
                 const updated=input.value;
                 input.value=prior.value;
                 input.setSelectionRange(prior.start,prior.start);
                 const c=context();
-                if (!space(c)) set(updated,prior.start+1);
+                if (e.data===',' && c.verb==='add' && c.first && !c.second) comma(c);
+                else if (e.data!== ' ' || !space(c)) set(updated,prior.start+1);
             }
             prior=null;
             paint();
