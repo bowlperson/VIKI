@@ -83,7 +83,7 @@ window.VikiComposer = (() => {
         return {item,quantity};
     }
 
-    // Build the *entire* proposal on a copy. No inventory, preset or cash write
+    // Build the *entire* proposal on a copy. No inventory or preset write
     // is allowed before confirmation, including when the model returns a mix.
     async function powered(text) {
         requireThat(!isLLMDisabled(), 'VIKI needs powered mode. Turn off NO_LLM in Settings and configure a provider.');
@@ -93,7 +93,6 @@ window.VikiComposer = (() => {
             {apply:false,disableWebSearch:true,currentFacts:''});
         if (!payload.actions.length) return addMessage(payload.message,'powered');
         const commands = [], touched = new Set();
-        let rewards = 0;
         for (const action of payload.actions) {
             const {type,name,location} = action;
             requireThat(typeof name === 'string' && name.trim() && !/[(),\n]/.test(name), 'Ask VIKI for named inventory changes only.');
@@ -106,7 +105,6 @@ window.VikiComposer = (() => {
                 const item = VikiStock.insert(items,{item:name,quantity:qty,location,addedDate:action.addedDate,resolvedInfo});
                 touched.add(item);
                 commands.push(`add (${name}.${qty}) · ${item.location} · ${item.category} · ${item.shelfLife} days · ${new Date(item.addedDate).toLocaleDateString()}`);
-                rewards++;
                 continue;
             }
             const matches = items.filter(i => same(i.name,name) && (type === 'modify_item' || !location || i.location === location));
@@ -138,7 +136,6 @@ window.VikiComposer = (() => {
         showFinalConfirmation(commands.join('\n'), () => {
             if (snapshot !== JSON.stringify(getInventory())) return addMessage('Inventory changed. Ask VIKI to prepare a fresh proposal.', 'error');
             saveInventory(items);
-            for (let i=0;i<rewards;i++) void earnCashForRegistryAddition();
             VikiStock.report('Confirmed',[...touched]);
         });
     }

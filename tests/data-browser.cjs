@@ -30,7 +30,9 @@ const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+(req.u
  assert.ok(saved.includes(first));
  assert.equal(saved.filter(name=>name.startsWith('viki-weekly-')).length,1);
  const size=await page.evaluate(()=>new TextEncoder().encode(JSON.stringify(getBackupPayload())).length);assert.ok(size<20_000,'small inventory backups remain compact');
- await page.evaluate(async()=>{const payload=getBackupPayload();payload.modelSettings={};validateImportPayload(payload);await applyImportedData(payload);});
+ await page.evaluate(async()=>{const payload=getBackupPayload();payload.modelSettings={};payload.cashProfiles=[{id:'old',name:'Player',balance:250}];validateImportPayload(payload);await applyImportedData(payload);});
+ assert.equal(await page.evaluate(()=>getInventory()[0].quantity),2);
+ assert.equal(await page.evaluate(()=>Object.hasOwn(getBackupPayload(),'cashProfiles') || Object.hasOwn(databaseState,'cashProfiles')),false);
  assert.equal(await page.evaluate(()=>localStorage.getItem('viki_no_llm')),'true','restoring an automatic backup keeps the safe offline default');
  assert.deepEqual(errors,[]);console.log('PASS folder-handle persistence, dated portable backup, exact data size, unchanged weekly skip, and changed weekly snapshot');
 }finally{if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

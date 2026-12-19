@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(require('node:path').join(__dirname, '../viki-storage.js'), 'utf8');
-const state = () => ({ inventory: [], presets: {}, favoriteRules: {}, reminders: [], cashProfiles: [] });
+const state = () => ({ inventory: [], presets: {}, favoriteRules: {}, reminders: [] });
 function store(bridge) {
     const context = vm.createContext({ VikiNative: bridge, module: { exports: {} } });
     vm.runInContext(source, context);
@@ -54,10 +54,25 @@ test('legacy state loads; unsafe keys and invalid shapes are rejected', async ()
 });
 
 
+test('legacy games are retired once without changing groceries or settings', async () => {
+    const registry = {...state(), inventory:[{id:1,name:'milk',quantity:2,location:'fridge',category:'dairy',
+        addedDate:'2026-01-01T00:00:00Z',shelfLife:7}], notificationSettings:{enabled:true}};
+    const legacy = {...registry, cashProfiles:[{id:'old',name:'Player',balance:250,game2048:{score:100}}]};
+    for (const original of [legacy, {schemaVersion:1,state:legacy}]) {
+        let record = JSON.stringify(original);
+        let writes = 0;
+        const {api} = store({readState:()=>record,writeState:json=>{record=json;writes++;}});
+        assert.deepEqual(JSON.parse(JSON.stringify(await api.load())),registry);
+        assert.deepEqual(JSON.parse(record).state,registry);
+        await api.load();
+        assert.equal(writes,1);
+    }
+});
+
 test('invalid domain records are rejected before either backend can persist them', async () => {
     let writes=0;
     const {api,make}=store({readState:()=>null,writeState:()=>{writes++;}});
-    for(const field of ['inventory','reminders','cashProfiles']){
+    for(const field of ['inventory','reminders']){
         const bad=state();bad[field]=[null];
         await assert.rejects(api.save(make(bad)),/Invalid/);
     }
@@ -70,7 +85,5 @@ test('invalid domain records are rejected before either backend can persist them
         const bad=state();bad.inventory=[{...item,...invalid}];
         await assert.rejects(api.save(make(bad)),/Invalid inventory/);
     }
-    const bad=state();bad.cashProfiles=[{id:'test',name:'Person',balance:-1}];
-    await assert.rejects(api.save(make(bad)),/Invalid cash profile/);
     assert.equal(writes,0);
 });

@@ -1,7 +1,7 @@
 // Run with: node tests/storage-browser.cjs (uses the prepared environment's Playwright).
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { chromium } = require('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require('playwright');
 (async () => {
     const browser = await chromium.launch({executablePath:'/usr/bin/chromium', headless:true, args:['--no-sandbox']});
     try {
@@ -23,7 +23,7 @@ const { chromium } = require('/opt/codex/runtimes/codex-primary-runtime/dependen
         await page.addScriptTag({path:script});
         const loaded=await page.evaluate(()=>VikiStorage.load());
         assert.equal(loaded.inventory[0].name,'eggs');
-        assert.deepEqual(loaded.cashProfiles,[]);
+        assert.equal(Object.hasOwn(loaded,'cashProfiles'),false);
         assert.equal(await page.evaluate(()=>VikiStorage.backend),'indexeddb');
         const second=await context.newPage();
         await second.goto('http://localhost:8765/');

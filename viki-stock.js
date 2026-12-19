@@ -64,7 +64,6 @@ window.VikiStock = (() => {
         const items = getInventory().map(item => ({...item}));
         const added = entries.map(entry => insert(items,entry));
         saveInventory(items);
-        added.forEach(() => void earnCashForRegistryAddition());
         report('Added · new totals', [...new Set(added)]);
     }
 

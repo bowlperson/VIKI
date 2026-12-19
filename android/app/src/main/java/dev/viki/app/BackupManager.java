@@ -63,7 +63,6 @@ final class BackupManager {
             .put("viki_inventory_v2",state.getJSONArray("inventory")).put("viki_categories",state.getJSONObject("presets"))
             .put("excludedFoods",state.optJSONArray("excludedFoods"))
             .put("favoriteRules",state.getJSONObject("favoriteRules")).put("reminders",state.getJSONArray("reminders"))
-            .put("cashProfiles",state.optJSONArray("cashProfiles")==null?new org.json.JSONArray():state.getJSONArray("cashProfiles"))
             .put("modelSettings",new JSONObject());
         org.json.JSONArray inbox=state.optJSONArray("inbox");
         if(inbox!=null){org.json.JSONArray copy=new org.json.JSONArray(inbox.toString());for(int i=0;i<copy.length();i++){JSONObject e=copy.optJSONObject(i);if(e!=null){e.remove("nativeEventId");e.remove("nativeOccurrence");}}out.put("inbox",copy);}

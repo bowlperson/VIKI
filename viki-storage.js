@@ -63,16 +63,11 @@
             && ['pending', 'sent', 'cancelled', 'deleted'].includes(entry.status))) {
             throw new Error('Invalid reminder entry in local state.');
         }
-        if (!(state.cashProfiles || []).every(entry => object(entry) && identifier(entry.id)
-            && nonempty(entry.name) && numeric(entry.balance) && Number(entry.balance) >= 0)) {
-            throw new Error('Invalid cash profile in local state.');
-        }
     }
 
     function validate(state) {
         if (!object(state) || !Array.isArray(state.inventory) || !Array.isArray(state.reminders)
-            || !object(state.presets) || !object(state.favoriteRules)
-            || (state.cashProfiles !== undefined && !Array.isArray(state.cashProfiles))) {
+            || !object(state.presets) || !object(state.favoriteRules)) {
             throw new Error('Invalid local state: inventory/reminders must be arrays and presets/favoriteRules must be objects.');
         }
         if (state.excludedFoods !== undefined && (!Array.isArray(state.excludedFoods) || !state.excludedFoods.every(text))) {
@@ -81,19 +76,18 @@
         assertSafe(state);
         validateEntries(state);
         const copy = JSON.parse(JSON.stringify(state));
-        if (copy.cashProfiles === undefined) copy.cashProfiles = [];
+        delete copy.cashProfiles;
         return copy;
     }
 
     function decode(record) {
-        if (record === null || record === undefined || record === '') return null;
         if (typeof record === 'string') record = JSON.parse(record);
         // Accept state stored by an earlier native wrapper without an envelope.
         if (object(record) && Object.hasOwn(record, 'schemaVersion')) {
             if (record.schemaVersion !== SCHEMA_VERSION) throw new Error('Unsupported local storage schema. Export or upgrade before continuing.');
-            return validate(record.state);
+            return record.state;
         }
-        return validate(record);
+        return record;
     }
 
     function ensureWriterLock() {
@@ -153,7 +147,12 @@
     async function load() {
         await pending;
         const record = native ? native.readState() : await transaction('readonly', store => store.get(STATE_KEY));
-        return decode(record);
+        if (record === null || record === undefined || record === '') return null;
+        const state = decode(record);
+        const clean = validate(state);
+        // Rewrite legacy records once, only after validating the entire registry.
+        if (Object.hasOwn(state, 'cashProfiles')) await save(clean);
+        return clean;
     }
 
     function save(state) {

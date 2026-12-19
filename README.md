@@ -2,11 +2,11 @@
 
 VIKI tracks household groceries by batch, quantity, location and estimated time remaining. The Android app runs the mobile interface in a bundled WebView and saves inventory locally in SQLite.
 
-## QOL preview · 0.5.1-beta
+## QOL preview · 0.5.2-beta
 
 [Download VIKI](downloads/viki-qol.apk) · [SHA-256](downloads/viki-qol.apk.sha256)
 
-Install this APK over VIKI QOL to keep your inventory. The launcher name is now **VIKI**. The debug-signed preview keeps the same package ID (`dev.viki.app.qol`) and signing certificate. If you still use the original VIKI Beta, it has separate storage. Export JSON there and import it in **VIKI → Settings → Storage**. Import replaces the preview’s local data.
+Install this APK over VIKI or VIKI QOL to keep your inventory. This version removes games and cash profiles. Older backups still restore your groceries and settings, and the app ignores retired game data. The debug-signed preview keeps the same package ID (`dev.viki.app.qol`) and signing certificate. If you still use the original VIKI Beta, it has separate storage. Export JSON there and import it in **VIKI → Settings → Storage**. Import replaces the preview’s local data.
 
 ## Chat
 
@@ -70,7 +70,7 @@ Supabase support remains available but is not required or expanded in this updat
 
 ## Local data and backups
 
-Use **EXPORT** or **Settings → Export data** to save a versioned JSON backup. Browser and APK exports use the same format, retaining inventory, presets, favorite rules, reminders, cash profiles, and model preferences. Import validates the package before replacing those fields; export first if you need to retain the current registry. Android uses the system document picker, and the browser downloads/uploads a file. No broad file-access permission is required.
+Use **EXPORT** or **Settings → Export data** to save a versioned JSON backup. Browser and APK exports use the same format, retaining inventory, presets, favorite rules, reminders, and model preferences. Import validates the package before replacing those fields; export first if you need to retain the current registry. Android uses the system document picker, and the browser downloads/uploads a file. No broad file-access permission is required.
 
 Connection credentials and device notification permissions/history are not part of the portable backup. Reconfigure notification choices on each device. Clearing browser site data, clearing Android app data, uninstalling, or losing the device can remove the local database. Browser storage may also be evicted by the browser. Keep exported backups outside the app; optional cloud copies are another explicit backup path. Save failures are shown in the app rather than silently switching to temporary storage.
 

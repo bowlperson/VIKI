@@ -6,7 +6,11 @@ const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+(req.u
 (async()=>{let browser;try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`;
  browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:412,height:915}});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ await page.addInitScript(()=>localStorage.setItem('viki_cash_profile','legacy'));
  await page.goto(origin);await page.waitForSelector('.mobile-ui-ready');
+ assert.equal(await page.locator('#moneyIndicator, #slotDrawer, #game2048, #rewardCanvas, #cashProfileSelect, .header-cash-balance').count(),0);
+ assert.doesNotMatch(await page.locator('body').textContent(),/cash profiles|daily cash|slot machine/i);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('viki_cash_profile')),null);
  assert.equal(await page.locator('#saveReminderEmailSettingsButton').count(),0);
  await page.evaluate(()=>VikiMobile.selectView('reminders'));assert.ok(await page.locator('#reminderHistoryPanel').isVisible());assert.equal(await page.getByRole('tab',{name:'Scheduled',exact:true}).count(),0);
  await page.evaluate(()=>VikiMobile.selectView('settings'));await page.locator('.theme-option[data-theme="red"]').click();
@@ -20,14 +24,10 @@ const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+(req.u
  const normalTitleSize=await page.locator('#vikiLogo').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
  await page.locator('#vikiLogo').click({clickCount:10});await page.waitForFunction(()=>document.getElementById('vikiLogo').textContent==="Anna & Abel 's System");
  assert.equal(await page.locator('#vikiLogo').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)),normalTitleSize/2,'easter egg title uses half the regular title font size');
- await page.evaluate(()=>{setMoneyIndicator(1234);});
  await page.evaluate(()=>{databaseState.inventory=[{id:'badge',name:'milk',quantity:1,location:'fridge',category:'dairy',shelfLife:3,addedDate:new Date(Date.now()-86400000).toISOString()}];checkExpiringItems();});
  assert.equal(await page.locator('#expiringAlert').count(),0);assert.equal(await page.locator('#expiringCount').innerText(),'⚠︎ 1 item');
- await page.evaluate(()=>{rewardParticles=[];showCashReward(250);});assert.equal(await page.evaluate(()=>rewardParticles.length),0,'item rewards are float and sound only');
- await page.evaluate(()=>showCashReward(500,false,true));assert.ok(await page.evaluate(()=>rewardParticles.length)>0,'game wins retain particles');
  await page.evaluate(()=>VikiMobile.selectView('reminders'));assert.equal(await page.locator('#notificationGamesButton').count(),0);assert.ok(await page.locator('#exportRegistryButton').isVisible());
-assert.match(await page.locator('.header-cash-balance').innerText(),/1,234/);
  await page.evaluate(()=>VikiMobile.selectView('settings'));await page.locator('.theme-option[data-theme="red"]').click();
  page.removeAllListeners('dialog');page.on('dialog',d=>d.dismiss());await page.evaluate(()=>VikiMobile.selectView('chat'));assert.equal(await page.evaluate(()=>VikiMobile.appearance().theme),'custom','rejecting exit confirmation restores committed appearance');
- await page.screenshot({path:'/tmp/viki-beta-chat.png'});assert.deepEqual(errors,[]);console.log('PASS beta appearance preview/save/discard, CyberPunk Red, terminal typing/skip, notification-only registry, cash header and ten-tap title');
+ await page.screenshot({path:'/tmp/viki-beta-chat.png'});assert.deepEqual(errors,[]);console.log('PASS beta appearance preview/save/discard, CyberPunk Red, terminal typing/skip, notification-only registry, expiry badge, ten-tap title and removal of game controls');
 }finally{if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'viki-beta-v9';
+const CACHE_NAME = 'viki-beta-v10';
 const APP_SHELL = ['./', './index.html', './viki-personality.js', './viki-storage.js', './viki-notifications.js', './manifest.json', './mobile-ui.css', './mobile-ui.js', './viki-inbox.js', './viki-help.js', './viki-data.js', './viki-foods.js', './viki-stock.js', './viki-composer.js', './viki-terminal.js', './viki-chat.js'];
 const SHELL_URLS = new Set(APP_SHELL.map(path => new URL(path, self.location.href).href));
 

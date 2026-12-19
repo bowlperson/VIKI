@@ -198,7 +198,6 @@
         $('vikiLogo').addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();selectView('chat');},true);
         $('openSettingsButton').addEventListener('click',()=>{previousView=document.body.dataset.vikiView||'chat';},true);
         const logo=$('vikiLogo');logo.removeAttribute('aria-controls');logo.removeAttribute('aria-expanded');logo.setAttribute('aria-label','VIKI home');logo.title='VIKI home';
-        const caption=$('moneyIndicator');caption.classList.add('mobile-header-caption','header-cash-balance');document.querySelector('.header-left').append(caption);caption.hidden=false;
     }
     function upgradeLocations() {
         const source=document.querySelector('.filter-tabs');
