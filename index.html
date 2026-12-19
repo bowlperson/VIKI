@@ -914,7 +914,7 @@
             border-bottom-color: var(--accent-cyan);
         }
 
-        .send-btn, .mic-btn, .mute-btn {
+        .send-btn {
             background: transparent;
             border: 1px solid var(--accent-amber);
             color: var(--accent-amber);
@@ -925,77 +925,10 @@
             transition: all 0.2s;
         }
 
-        .send-btn:hover, .mic-btn:hover:not(:disabled), .mute-btn:hover {
+        .send-btn:hover {
             background: var(--accent-amber);
             color: #000;
         }
-
-        .mic-btn {
-            border-color: var(--accent-cyan);
-            color: var(--accent-cyan);
-            min-width: 44px;
-            padding: 6px 10px;
-        }
-
-        .mute-btn {
-            border-color: var(--accent-cyan);
-            color: var(--accent-cyan);
-            min-width: 78px;
-            padding: 6px 10px;
-        }
-
-        .mute-btn[aria-pressed="true"] {
-            border-color: var(--accent-red);
-            color: var(--accent-red);
-        }
-
-        .mic-btn.listening {
-            background: var(--accent-cyan);
-            color: #000;
-            box-shadow: 0 0 8px var(--accent-cyan);
-        }
-
-        .mic-btn.processing {
-            border-color: var(--accent-amber);
-            color: var(--accent-amber);
-        }
-
-        .mic-btn.denied, .mic-btn.unsupported {
-            border-color: var(--accent-red);
-            color: var(--accent-red);
-            cursor: not-allowed;
-            opacity: 0.75;
-        }
-
-        .voice-status {
-            min-height: 18px;
-            margin-top: 8px;
-            color: var(--accent-dim);
-            font-size: 0.75rem;
-        }
-
-        .voice-status.listening { color: var(--accent-cyan); }
-        .voice-status.processing { color: var(--accent-amber); }
-        .voice-status.denied,
-        .voice-status.unsupported { color: var(--accent-red); }
-
-        body.voice-activated::after {
-            content: 'VOICE CHANNEL OPEN';
-            position: fixed;
-            inset: 0;
-            z-index: 850;
-            display: grid;
-            place-items: center;
-            color: var(--accent-cyan);
-            background: rgba(0, 212, 170, 0.08);
-            border: 3px solid var(--accent-cyan);
-            font-size: clamp(1rem, 5vw, 2rem);
-            letter-spacing: 0.2em;
-            pointer-events: none;
-            animation: voice-flash 0.65s ease-out forwards;
-        }
-
-        @keyframes voice-flash { from { opacity: 1; } to { opacity: 0; } }
 
         .typing-indicator {
             display: none;
@@ -1060,23 +993,6 @@
 
         .registry-actions { display: flex; gap: 6px; align-items: center; }
         .registry-edit-action { display: none; }
-        body.registry-edit-mode .container { grid-template-columns: 1fr; }
-        body.registry-edit-mode .sidebar { width: 100%; max-width: none; }
-        body.registry-edit-mode .main-content { display: none; }
-        body.registry-edit-mode .registry-edit-action { display: inline-flex; }
-        body.registry-edit-mode .inventory-list { max-height: none; }
-        .registry-field { background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border-color); color: var(--terminal-fg); padding: 6px; min-width: 0; width: 100%; font-family: inherit; }
-        .registry-editor { display: grid; gap: 8px; width: 100%; }
-        .registry-editor-header, .registry-editor-meta, .registry-editor-timeline { display: grid; gap: 8px; align-items: end; }
-        .registry-editor-header { grid-template-columns: 2fr 1fr 1fr auto auto; }
-        .registry-editor-meta { grid-template-columns: 1fr 1fr 1.5fr; }
-        .registry-editor-timeline { grid-template-columns: 1fr 1.5fr; }
-        .registry-edit-field { display: grid; gap: 3px; color: var(--accent-dim); font-size: 0.65rem; letter-spacing: 0.5px; }
-        .registry-remove { border-color: var(--accent-red); color: var(--accent-red); }
-        .inventory-item.pending-removal { border-color: var(--accent-red); opacity: 0.55; }
-        .favorite-button { border: 0; background: transparent; color: var(--accent-dim); cursor: pointer; font-family: inherit; font-size: 1rem; line-height: 1; padding: 2px 5px; text-shadow: 0 0 5px currentColor; }
-        .favorite-button.active { color: var(--accent-red); }
-
         .reminder-filter-panel { padding: 8px; }
         .reminder-card { display: grid; gap: 10px; }
         .reminder-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1136,8 +1052,6 @@
                 border-bottom: 1px solid var(--border-color);
                 overflow: hidden;
             }
-            body.mobile-registry-hidden .sidebar { display: none; }
-            body:not(.mobile-registry-hidden) .main-content { display: none; }
             .main-content { flex: 1 1 auto; min-height: 0; }
             .terminal-output { padding: 12px 10px; font-size: 0.84rem; line-height: 1.5; }
             .inventory-list {
@@ -1158,23 +1072,22 @@
             .input-line { flex-wrap: wrap; }
             .input-prompt { display: none; }
             #messageInput { flex: 1 1 100%; min-height: 42px; font-size: 16px; }
-            .send-btn, .mic-btn, .mute-btn { min-height: 40px; flex: 1; }
-            .voice-status { margin-top: 5px; }
-            .registry-editor-header, .registry-editor-meta, .registry-editor-timeline,
+            .send-btn { min-height: 40px; flex: 1; }
             .reminder-card-grid { grid-template-columns: 1fr; }
             .settings-header { flex-direction: column; }
             .settings-header .header-button { width: 100%; }
             .settings-page { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
-            body.registry-edit-mode .sidebar { display: flex; }
             .slot-drawer { padding: max(8px, env(safe-area-inset-top)) 6px max(8px, env(safe-area-inset-bottom)); }
             .slot-machine { border-top-width: 2px; width: calc(100% - 12px); }
             .slot-controls { flex-wrap: wrap; }
         }
 
+        html { background:#080c14 }
+        body:not(.mobile-ui-ready) { visibility:hidden }
     </style>
     <link rel="stylesheet" href="mobile-ui.css">
 </head>
-<body>
+<body class="viki-modern" data-viki-view="chat">
     <div class="header">
         <div class="header-left">
             <div class="header-brand-row">            <button type="button" class="logo" id="vikiLogo" aria-controls="registrySidebar" aria-expanded="true" aria-label="Hide asset and reminder registry" title="Show or hide the registry on mobile">VIKI</button><span id="expiringCount" class="expiry-count" role="status" hidden></span></div>
@@ -1193,11 +1106,9 @@
     <div class="container">
         <div class="sidebar" id="registrySidebar">
             <div class="sidebar-header">
-                <button type="button" class="sidebar-title registry-title-button" id="registryTitleButton" aria-label="Switch to notification history" title="Switch between assets and reminders">ASSET_REGISTRY</button>
+                <h2 class="sidebar-title registry-title-button" id="registryTitleButton">Your inventory</h2>
                 <div class="registry-actions">
                     <div class="item-count" id="itemCount">0 assets</div>
-                    <button type="button" class="config-button" id="registryLockButton" aria-pressed="false" title="Unlock manual registry editing">🔒</button>
-                    <button type="button" class="config-button registry-edit-action" id="saveRegistryButton">SAVE</button>
                     <button type="button" class="config-button registry-edit-action" id="exportRegistryButton">EXPORT</button>
                 </div>
             </div>
@@ -1273,7 +1184,7 @@
                 <div class="empty-state">
                     <div class="empty-state-icon">□</div>
                     <div>No assets detected</div>
-                    <div style="font-size: 0.75rem; margin-top: 8px;">Initialize registry with first entry</div>
+                    <div style="font-size: 0.75rem; margin-top: 8px;">Add your first item in Chat</div>
                 </div>
             </div>
         </div>
@@ -1295,11 +1206,13 @@
                 </div>
                 <div class="input-line">
                     <span class="input-prompt">></span>
-                    <input type="text" id="messageInput" placeholder="Enter command or query..." onkeypress="handleKeyPress(event)">
-                    <button class="mic-btn" id="micButton" onclick="toggleVoiceInput()" aria-label="Start voice input" title="Start voice input">MIC</button>
+                    <div class="composer">
+                        <div class="code-mirror" aria-hidden="true"></div>
+                        <textarea rows="1" id="messageInput" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" enterkeyhint="send" aria-label="Command" aria-describedby="suggestions"></textarea>
+                        <div id="suggestions" aria-live="polite" hidden></div>
+                    </div>
                     <button class="send-btn" onclick="sendMessage()">EXECUTE</button>
                 </div>
-                <div class="voice-status" id="voiceStatus">VOICE: STANDBY</div>
             </div>
         </div>
     </div>
@@ -1309,7 +1222,7 @@
             <div class="settings-header">
                 <div>
                     <h1 class="settings-heading" id="settingsHeading">// SYSTEM_SETTINGS</h1>
-                    <p class="settings-subtitle">Configure inference, matching logic, tags, and nutritional asset presets.</p>
+                    <p class="settings-subtitle">Configure inference, storage locations, and nutritional asset presets.</p>
                 </div>
                 <button type="button" class="header-button" id="closeSettingsButton">← RETURN_TO_REGISTRY</button>
             </div>
@@ -1360,54 +1273,14 @@
                     <div class="config-help">World headlines are retrieved from The Guardian Open Platform. Get a developer key from open-platform.theguardian.com. The key and location are stored only in this browser.</div>
                     <div class="config-actions"><button type="button" class="config-button" id="saveDailySettingsButton">SAVE_DAILY_APIS</button></div>
                 </section>
-                <section class="settings-section">
-                    <div class="config-title">// VOICE SYNTHESIS</div>
-                    <div class="toggle-row">
-                        <input type="checkbox" id="speechEnabled">
-                        <label class="toggle-label" for="speechEnabled">SPEAK VIKI RESPONSES</label>
-                    </div>
-                    <div class="config-row">
-                        <label class="config-label" for="speechVoice">SYSTEM_VOICE</label>
-                        <select class="config-select" id="speechVoice"><option value="">BROWSER DEFAULT</option></select>
-                    </div>
-                    <div class="config-row">
-                        <label class="config-label" for="speechRate">SPEECH_RATE</label>
-                        <input class="config-input" type="range" id="speechRate" min="0.6" max="1.5" step="0.1" value="1">
-                    </div>
-                    <div class="config-row">
-                        <label class="config-label" for="speechVolume">VOLUME</label>
-                        <input class="config-input" type="range" id="speechVolume" min="0" max="1" step="0.1" value="1">
-                    </div>
-                    <div class="config-help" id="speechSupportNote">Uses voices installed in this browser or operating system.</div>
-                    <div class="config-actions"><button type="button" class="config-button" id="saveSpeechSettingsButton">SAVE_VOICE_SETTINGS</button></div>
-                </section>
-                <section class="settings-section">
-                    <div class="config-title">// WAKE WORD</div>
-                    <div class="toggle-row">
-                        <input type="checkbox" id="wakeWordEnabled">
-                        <label class="toggle-label" for="wakeWordEnabled">ENABLE HANDS-FREE WAKE WORD</label>
-                    </div>
-                    <div class="config-row">
-                        <label class="config-label" for="wakeWordName">WAKE_WORD</label>
-                        <input class="config-input" id="wakeWordName" type="text" value="VIKI" placeholder="VIKI">
-                    </div>
-                    <div class="config-row">
-                        <label class="config-label" for="voiceSilenceSeconds">SILENCE_TIMEOUT_SECONDS</label>
-                        <input class="config-input" id="voiceSilenceSeconds" type="number" min="1" max="30" step="1" value="4">
-                    </div>
-                    <div class="config-help">Default “VIKI” is pronounced “Vicky”. Say the wake word followed by a command, or pause and speak after the signal. The microphone pauses after the selected silence period; hands-free mode resumes wake-word monitoring automatically where browser support permits.</div>
-                    <div class="config-actions"><button type="button" class="config-button" id="saveWakeWordSettingsButton">SAVE_WAKE_WORD</button></div>
-                </section>
                 <section class="settings-section rules-section">
                     <div class="config-title">// TAGS &amp; PRESET INFO</div>
-                    <div class="logic-note">Each preset controls the canonical food name, searchable tags, category, storage location, and shelf-life days used for automatic additions.</div>
-                    <div class="config-row">
-                        <label class="config-label" for="sortingRules">FOOD | TAGS | CATEGORY | LOCATION | DAYS</label>
-                        <textarea class="config-input config-textarea" id="sortingRules" rows="14" spellcheck="false"></textarea>
-                        <div class="config-help">One preset per line. Separate tags with commas. Example: yogurt | yoghurt, cultured milk | dairy | fridge | 14</div>
-                    </div>
+                    <div class="logic-note">Use the name before a colon to match a preset. Estimates assume proper storage. Follow the package date and instructions first.</div>
+                    <input id="presetSearch" class="config-input" type="search" placeholder="Find a preset" aria-label="Find a preset">
+                    <div role="status" id="presetStatus"></div>
+                    <div id="presetList"></div>
                     <div class="config-actions">
-                        <button type="button" class="config-button" id="saveRulesButton">SAVE_PRESETS</button>
+                        <button type="button" class="config-button" id="newPresetButton">New preset</button>
                         <button type="button" class="config-button" id="resetRulesButton">RESET_PRESETS</button>
                     </div>
                 </section>
@@ -1423,13 +1296,6 @@
                 <section class="settings-section">
                     <div class="config-title">// MATCHING LOGIC</div>
                     <div class="config-row">
-                        <label class="config-label" for="matchingPriority">RULE_PRIORITY</label>
-                        <select class="config-select" id="matchingPriority">
-                            <option value="exact_first">EXACT_NAME → TAG → HEURISTIC</option>
-                            <option value="tags_first">TAG → EXACT_NAME → HEURISTIC</option>
-                        </select>
-                    </div>
-                    <div class="config-row">
                         <label class="config-label" for="fallbackLocation">UNKNOWN_ITEM_DEFAULT</label>
                         <select class="config-select" id="fallbackLocation">
                             <option value="fridge">FRIDGE</option>
@@ -1437,7 +1303,7 @@
                             <option value="freezer">FREEZER</option>
                         </select>
                     </div>
-                    <div class="config-help">Every addition searches preset names and tag keywords first. Only unmatched assets use powered inference or request shelf-life days in NO_LLM mode.</div>
+                    <div class="config-help">Unknown foods use this location unless you specify another one.</div>
                 </section>
                 <section class="settings-section">
                     <div class="config-title">// LOCAL STORAGE</div>
@@ -1546,6 +1412,9 @@
     </div>
     <canvas class="reward-canvas" id="rewardCanvas" aria-hidden="true"></canvas>
 
+    <script src="viki-foods.js"></script>
+    <script src="viki-stock.js"></script>
+    <script src="viki-composer.js"></script>
     <script src="viki-storage.js"></script>
     <script src="viki-notifications.js"></script>
     <script src="viki-personality.js"></script>
@@ -1561,9 +1430,6 @@
 
         // --- DATA STORAGE ---
         const FALLBACK_LOCATION_KEY = 'viki_fallback_location';
-        const MATCHING_PRIORITY_KEY = 'viki_matching_priority';
-        const SPEECH_SETTINGS_KEY = 'viki_speech_settings';
-        const WAKE_WORD_SETTINGS_KEY = 'viki_wake_word_settings';
         const EMAIL_SETTINGS_KEY = 'viki_email_settings';
         const EMAIL_ALERT_LEDGER_KEY = 'viki_email_alert_ledger';
         const REMINDER_EMAIL_SETTINGS_KEY = 'viki_reminder_email_settings';
@@ -1579,51 +1445,19 @@
         const REMINDER_TIME_ZONE = 'America/Phoenix';
         const TUCSON_UTC_OFFSET_HOURS = 7;
 
-        // Default asset database with locations
-        const DEFAULT_ASSETS = {
-            'eggs': { days: 28, category: 'dairy', location: 'fridge' },
-            'milk': { days: 7, category: 'dairy', location: 'fridge' },
-            'bread': { days: 7, category: 'grains', location: 'cupboard' },
-            'chicken': { days: 2, category: 'meat', location: 'fridge' },
-            'beef': { days: 3, category: 'meat', location: 'fridge' },
-            'fish': { days: 2, category: 'seafood', location: 'fridge' },
-            'cheese': { days: 14, category: 'dairy', location: 'fridge' },
-            'yogurt': { days: 14, category: 'dairy', location: 'fridge' },
-            'butter': { days: 60, category: 'dairy', location: 'fridge' },
-            'apples': { days: 30, category: 'produce', location: 'fridge' },
-            'bananas': { days: 7, category: 'produce', location: 'cupboard' },
-            'lettuce': { days: 7, category: 'produce', location: 'fridge' },
-            'tomatoes': { days: 7, category: 'produce', location: 'cupboard' },
-            'onions': { days: 30, category: 'produce', location: 'cupboard' },
-            'potatoes': { days: 60, category: 'produce', location: 'cupboard' },
-            'rice': { days: 365, category: 'grains', location: 'cupboard' },
-            'pasta': { days: 365, category: 'grains', location: 'cupboard' },
-            'flour': { days: 180, category: 'baking', location: 'cupboard' },
-            'sugar': { days: 365, category: 'baking', location: 'cupboard' },
-            'coffee': { days: 30, category: 'beverages', location: 'cupboard' }
-        };
-
+        const DEFAULT_ASSETS = VikiFoods.presets;
         let currentFilter = 'all';
         let pendingQuestions = null;
-        let recognition = null;
-        let isListening = false;
-        let currentVoiceState = 'standby';
         let poweredMode = false;
-        let speechMuted = false;
-        let registryEditMode = false;
         let registryView = 'assets';
-        let voiceSilenceTimer = null;
-        let wakeWordArmed = false;
-        let recognitionRestartTimer = null;
         let deferredInstallPrompt = null;
         let commandSequence = 0;
-        let availableSpeechVoices = [];
         const aiConversation = [];
         const AI_HISTORY_LIMIT = 10;
         let latestDailyFactsContext = '';
         let latestWeatherFactsContext = '';
         let latestDailyBriefingData = null;
-        let databaseState = { inventory: [], presets: { ...DEFAULT_ASSETS }, favoriteRules: {}, reminders: [], cashProfiles: [] };
+        let databaseState = { inventory: [], presets: {}, favoriteRules: {}, reminders: [], cashProfiles: [] };
         let supabaseSession = null;
         let storageReady = false;
         let pendingPermissionChoice = null;
@@ -1632,26 +1466,6 @@
         let cashProfiles = [];
         let reminderClockOffsetMs = 0;
         const mobileLayoutQuery = window.matchMedia('(max-width: 780px)');
-        let mobileRegistryVisible = false;
-
-        function syncMobileRegistryLayout() {
-            const isMobile = mobileLayoutQuery.matches;
-            const hidden = isMobile && !mobileRegistryVisible;
-            const logo = document.getElementById('vikiLogo');
-            document.body.classList.toggle('mobile-registry-hidden', hidden);
-            logo.setAttribute('aria-expanded', String(!hidden));
-            logo.setAttribute('aria-label', isMobile
-                ? `${hidden ? 'Show' : 'Hide'} asset and reminder registry`
-                : 'VIKI home');
-        }
-
-        function toggleMobileRegistry() {
-            if (!mobileLayoutQuery.matches || registryEditMode) return;
-            if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-            mobileRegistryVisible = !mobileRegistryVisible;
-            syncMobileRegistryLayout();
-        }
-
         function getReminderNow() {
             return new Date(Date.now() + reminderClockOffsetMs);
         }
@@ -1720,10 +1534,11 @@
             const rows = await supabaseRequest(`/rest/v1/viki_state?user_id=eq.${encodeURIComponent(supabaseSession.user.id)}&select=state`);
             if (getStorageMode() !== 'supabase') throw new Error('Download canceled because storage mode changed.');
             if (!rows[0]?.state) throw new Error('No saved Supabase registry. Upload your local data to create one.');
-            const imported = VikiStorage.validate({ inventory: [], presets: { ...DEFAULT_ASSETS }, favoriteRules: {}, reminders: [], cashProfiles: [], ...rows[0].state, notificationSettings: notificationSettings(), notificationHistory: databaseState.notificationHistory || {}, notificationSnoozes: databaseState.notificationSnoozes || [], inbox: databaseState.inbox || [] });
+            const imported = VikiStorage.validate({ inventory: [], presets: {}, favoriteRules: {}, reminders: [], cashProfiles: [], ...rows[0].state, notificationSettings: notificationSettings(), notificationHistory: databaseState.notificationHistory || {}, notificationSnoozes: databaseState.notificationSnoozes || [], inbox: databaseState.inbox || [] });
             if (!window.confirm('Replace this device’s local registry with the Supabase copy? Export a backup first if you need to keep both.')) return;
             await VikiStorage.save(imported);
             databaseState = imported;
+            loadAssetDatabase();
             loadNotificationSettings();
             await loadCashProfiles();
             refreshNotificationSchedule();
@@ -2548,7 +2363,7 @@
                 localStorage.removeItem(REMINDER_EMAIL_SETTINGS_KEY);
                 if (localStorage.getItem(NO_LLM_KEY) === null) localStorage.setItem(NO_LLM_KEY, 'true');
                 storageReady = true;
-                if (!saved) await VikiStorage.save(databaseState);
+                if (VikiStock.upgrade(databaseState) || !saved) await VikiStorage.save(databaseState);
                 document.getElementById('localStorageStatus').textContent = `Local database ready (${VikiStorage.backend}). No account required.`;
             } catch (error) {
                 storageReady = false;
@@ -2573,9 +2388,7 @@
             // A saved cloud session never enables network access or replaces local data at startup.
 
             document.getElementById('fallbackLocation').value = localStorage.getItem(FALLBACK_LOCATION_KEY) || 'fridge';
-            document.getElementById('matchingPriority').value = localStorage.getItem(MATCHING_PRIORITY_KEY) || 'exact_first';
             loadEmailSettings();
-            loadWakeWordSettings();
             loadDailySettings();
             document.getElementById('customQuickCommand').value = localStorage.getItem(CUSTOM_QUICK_COMMAND_KEY) || '';
 
@@ -2585,25 +2398,21 @@
             updateStatus();
             renderInventory();
             checkExpiringItems();
-            initializeVoiceInput();
-            initializeSpeechSynthesis();
             updateDeviceDateTime();
             renderBootMessages();
             initStorageMode();
             VikiMobile.init();
             VikiTerminal.init();
-            VikiHelp.init();
+            VikiComposer.init();
             await VikiData.init({getState:()=>databaseState,getBackupPayload,exportData});
             await VikiInbox.init({ getState: () => databaseState, save: () => persistLocalState() });
             if(databaseState.reminders?.length){databaseState.reminders=[];await persistLocalState();}
             if (pendingPermissionChoice) await applyPermissionChoice(pendingPermissionChoice);
-            setInterval(() => VikiHelp.maybeShowDaily(), 60000);
             setInterval(updateDeviceDateTime, 1000);
             setInterval(refreshDegradationState, 60 * 1000);
             setInterval(syncReminderClock, 15 * 60 * 1000);
             document.addEventListener('visibilitychange', () => {
-                if (!document.hidden) { refreshDegradationState(); scheduleWakeWordListening(); VikiHelp.maybeShowDaily(); void VikiInbox.refresh(); }
-                else if (isListening && getWakeWordSettings().enabled) recognition.stop();
+                if (!document.hidden) { refreshDegradationState(); void VikiInbox.refresh(); }
             });
             if (!window.VikiNative) initializePWA();
             refreshNotificationSchedule();
@@ -2612,7 +2421,7 @@
         });
 
         function refreshDegradationState() {
-            if (!registryEditMode) renderInventory();
+            renderInventory();
             checkExpiringItems();
         }
 
@@ -2655,7 +2464,8 @@
                 schemaVersion: EXPORT_SCHEMA_VERSION,
                 exportedAt: getDeviceNow().toISOString(),
                 viki_inventory_v2: getInventory(),
-                viki_categories: getAssetDatabase(),
+                viki_categories: databaseState.presets,
+                excludedFoods: databaseState.excludedFoods || [],
                 favoriteRules: getFavoriteRules(),
                 reminders: getReminders(),
                 cashProfiles: databaseState.cashProfiles || [],
@@ -2845,6 +2655,7 @@
             const imported = VikiStorage.validate({ ...databaseState,
                 inventory: payload.viki_inventory_v2,
                 presets: payload.viki_categories,
+                excludedFoods: payload.excludedFoods || [],
                 favoriteRules: payload.favoriteRules || {},
                 reminders: payload.reminders || [],
                 cashProfiles: payload.cashProfiles || [],
@@ -2852,6 +2663,7 @@
             });
             await VikiStorage.save(imported);
             databaseState = imported;
+            loadAssetDatabase();
             void VikiInbox.refresh();
             refreshNotificationSchedule();
             await loadCashProfiles();
@@ -2913,18 +2725,36 @@
         }
 
         // Asset database management
-        function getAssetDatabase() { return databaseState.presets || {}; }
+        // Keep bundled foods out of local snapshots, cloud copies and backups.
+        let catalog, presetIndex;
+        function getAssetDatabase() {
+            if (!catalog) {
+                catalog = { ...DEFAULT_ASSETS, ...databaseState.presets };
+                for (const name of databaseState.excludedFoods || []) delete catalog[name];
+                presetIndex = new Map();
+                for (const name of Object.keys(catalog)) {
+                    const key = normalizeItemName(name);
+                    if (key) presetIndex.set(key, name);
+                }
+            }
+            return catalog;
+        }
 
         function saveAssetDatabase(db) {
             requireLocalStorage();
-            databaseState.presets = db;
+            databaseState.presets = Object.fromEntries(Object.entries(db).filter(([name,info]) => {
+                const preset = DEFAULT_ASSETS[name];
+                return !preset || preset.days !== info.days || preset.location !== info.location || preset.category !== info.category;
+            }));
+            databaseState.excludedFoods = Object.keys(DEFAULT_ASSETS).filter(name => !Object.hasOwn(db,name));
+            catalog = null;
             queueLocalSave();
         }
 
         function loadAssetDatabase() {
-            if (!databaseState.presets || Object.keys(databaseState.presets).length === 0) databaseState.presets = { ...DEFAULT_ASSETS };
+            catalog = null;
+            if (VikiStock.upgrade(databaseState) && storageReady) queueLocalSave();
         }
-
         function normalizeItemName(name) {
             const compact = (name || '')
                 .toLowerCase()
@@ -2948,18 +2778,13 @@
         }
 
         function getAssetInfo(name) {
-            const normalizedName = normalizeItemName(name);
-            const favoriteRule = getFavoriteRules()[normalizedName];
-            if (favoriteRule) return { ...favoriteRule, customFavorite: true, presetMatched: true };
-            const entries = Object.entries(getAssetDatabase());
-            const exact = entries.find(([key]) => normalizeItemName(key) === normalizedName);
-            const tagged = entries.find(([key, entry]) => {
-                const searchable = [key, ...(Array.isArray(entry.tags) ? entry.tags : [])].map(normalizeItemName).filter(Boolean);
-                return searchable.some(keyword => normalizedName === keyword || normalizedName.includes(keyword) || keyword.includes(normalizedName));
-            });
-            const tagsFirst = (localStorage.getItem(MATCHING_PRIORITY_KEY) || 'exact_first') === 'tags_first';
-            const match = tagsFirst ? (tagged || exact) : (exact || tagged);
-            if (match) return { ...match[1], presetMatched: true, presetName: match[0] };
+            const favorite = getFavoriteRules()[normalizeItemName(name)];
+            if (favorite?.days) return { ...favorite, customFavorite: true, presetMatched: true };
+            const key = name.split(':')[0].trim().toLowerCase();
+            const db = getAssetDatabase();
+            const normalized = normalizeItemName(key);
+            const match = Object.hasOwn(db, key) ? key : presetIndex.get(normalized);
+            if (match) return { ...db[match], presetMatched: true, presetName: match };
             return { location: localStorage.getItem(FALLBACK_LOCATION_KEY) || 'fridge', category: 'general', inferred: true, presetMatched: false };
         }
 
@@ -2967,71 +2792,53 @@
             return databaseState.favoriteRules || {};
         }
 
-        function toggleFavoriteItem(itemId) {
-            const items = getInventory();
-            const target = items.find(item => String(item.id) === String(itemId));
-            if (!target) return;
-            target.favorite = !target.favorite;
-            const rules = getFavoriteRules();
-            if (target.favorite) {
-                rules[normalizeItemName(target.name)] = { days: Number(target.shelfLife), location: target.location, category: target.category };
-            } else {
-                const replacement = items.find(item => item.favorite && item.id !== target.id && normalizeItemName(item.name) === normalizeItemName(target.name));
-                if (replacement) rules[normalizeItemName(target.name)] = { days: Number(replacement.shelfLife), location: replacement.location, category: replacement.category };
-                else delete rules[normalizeItemName(target.name)];
-            }
-            databaseState.favoriteRules = rules;
-            saveInventory(items);
-            addMessage(`${target.name}: custom degradation setting ${target.favorite ? 'enabled' : 'disabled'}.`, 'system');
-        }
-
         function addAssetToDatabase(name, info) {
             const db = getAssetDatabase();
-            db[normalizeItemName(name)] = info;
+            const key = name.trim().toLowerCase();
+            if (!key || ['constructor','prototype','__proto__'].includes(key)) throw new Error('Invalid food name.');
+            db[key] = info;
             saveAssetDatabase(db);
         }
 
         function renderSortingRules() {
-            const db = getAssetDatabase();
-            document.getElementById('sortingRules').value = Object.entries(db)
-                .filter(([name]) => name !== 'default')
-                .map(([name, info]) => `${name} | ${(info.tags || []).join(', ')} | ${info.category || 'custom'} | ${info.location} | ${info.days}`)
-                .join('\n');
-        }
-
-        function saveSortingRules() {
-            try {
-                const rules = {};
-                document.getElementById('sortingRules').value.split('\n').filter(line => line.trim()).forEach((line, index) => {
-                    const parts = line.split('|').map(value => value.trim());
-                    const [rawName, rawTags, rawCategory, rawLocation, rawDays] = parts.length === 5
-                        ? parts
-                        : [parts[0], parts[1], getAssetDatabase()[normalizeItemName(parts[0])]?.category || 'custom', parts[2], parts[3]];
-                    const name = normalizeItemName(rawName);
-                    const location = rawLocation?.toLowerCase();
-                    const days = Number(rawDays);
-                    const category = normalizeItemName(rawCategory);
-                    if (!name || !category || !['fridge', 'freezer', 'cupboard'].includes(location) || !Number.isFinite(days) || days <= 0) {
-                        throw new Error(`Preset ${index + 1} must use FOOD | TAGS | CATEGORY | LOCATION | DAYS.`);
-                    }
-                    rules[name] = { days, category, location, tags: rawTags ? rawTags.split(',').map(tag => tag.trim()).filter(Boolean) : [] };
-                });
-                saveAssetDatabase(rules);
-                localStorage.setItem(FALLBACK_LOCATION_KEY, document.getElementById('fallbackLocation').value);
-                localStorage.setItem(MATCHING_PRIORITY_KEY, document.getElementById('matchingPriority').value);
-                addMessage('Sorting rules saved. Future unqualified additions will use the updated name, tag, and fallback logic.', 'system');
-            } catch (error) {
-                addMessage(`Sorting rules rejected: ${error.message}`, 'error');
+            const query = document.getElementById('presetSearch').value.toLowerCase().trim();
+            const list = document.getElementById('presetList');
+            const matches = Object.entries(getAssetDatabase()).filter(([name,info]) =>
+                name !== 'default' && [name,info.category,info.location].some(v => v.toLowerCase().includes(query))
+            ).sort(([a],[b]) => Number(b.startsWith(query))-Number(a.startsWith(query)) || a.localeCompare(b));
+            list.replaceChildren();
+            document.getElementById('presetStatus').textContent = matches.length + ' matching presets';
+            function more() {
+                const page = matches.splice(0,20);
+                for (const [name,info] of page) {
+                    const button = document.createElement('button');
+                    button.className = 'preset-result loc-' + info.location;
+                    const title = document.createElement('strong');
+                    title.textContent = name;
+                    const meta = document.createElement('span');
+                    meta.textContent = [info.category,info.location,info.days + 'd'].join(' · ');
+                    button.append(title,meta);
+                    button.onclick = () => VikiStock.editPreset(name);
+                    list.append(button);
+                }
+                if (matches.length) {
+                    const button = document.createElement('button');
+                    button.className = 'config-button';
+                    button.textContent = 'Show more';
+                    button.onclick = () => {button.remove(); more();};
+                    list.append(button);
+                }
             }
+            more();
+            list.scrollTop = 0;
         }
 
         function resetSortingRules() {
+            if (!confirm('Replace your preset changes with built-in defaults?')) return;
             try {
                 saveAssetDatabase({ ...DEFAULT_ASSETS });
                 localStorage.setItem(FALLBACK_LOCATION_KEY, 'fridge');
-                localStorage.setItem(MATCHING_PRIORITY_KEY, 'exact_first');
                 document.getElementById('fallbackLocation').value = 'fridge';
-                document.getElementById('matchingPriority').value = 'exact_first';
                 renderSortingRules();
                 addMessage('Sorting rules restored to VIKI presets.', 'system');
             } catch (error) { addMessage(error.message, 'error'); }
@@ -3089,55 +2896,15 @@
             checkExpiringItems();
         }
 
-        function addItem(name, quantity = 1, location = null, customShelfLife = null, category = null, unit = 'unit', note = '', addedDate = null) {
+        function addItem(name, quantity = 1, location, shelfLife, category, unit, note, addedDate) {
             const items = getInventory();
-            const normalizedName = normalizeItemName(name);
-            const assetInfo = getAssetInfo(normalizedName);
-
-            const finalLocation = location || assetInfo.location || 'fridge';
-            const finalShelfLife = Number(assetInfo.customFavorite ? assetInfo.days : (customShelfLife || assetInfo.days));
-            if (!Number.isFinite(finalShelfLife) || finalShelfLife <= 0) throw new Error(`No shelf-life preset exists for ${normalizedName}.`);
-            const finalCategory = category || assetInfo.category || 'general';
-
-            const receivedAt = addedDate ? new Date(addedDate) : getDeviceNow();
-            if (Number.isNaN(receivedAt.getTime()) || receivedAt > getDeviceNow()) throw new Error('Added date must be a valid date that is not in the future.');
-            const receivedDay = receivedAt.toISOString().slice(0, 10);
-            const existing = items.find(i => i.name.toLowerCase() === normalizedName
-                && i.location === finalLocation
-                && new Date(i.addedDate).toISOString().slice(0, 10) === receivedDay);
-
-            if (existing) {
-                existing.quantity += quantity;
-                existing.lastAdded = getDeviceNow().toISOString();
-                if (customShelfLife) existing.shelfLife = customShelfLife;
-                if (assetInfo.customFavorite) { existing.shelfLife = assetInfo.days; existing.favorite = true; }
-                if (unit) existing.unit = unit;
-                if (note) existing.note = note;
-            } else {
-                items.push({
-                    id: Date.now(),
-                    name: normalizedName,
-                    quantity: quantity,
-                    unit: unit || 'unit',
-                    note: note || '',
-                    category: finalCategory,
-                    location: finalLocation,
-                    addedDate: receivedAt.toISOString(),
-                    shelfLife: finalShelfLife,
-                    favorite: Boolean(assetInfo.customFavorite),
-                    lastUsed: null,
-                    lastAdded: getDeviceNow().toISOString()
-                });
-            }
-
+            const preset = getAssetInfo(name);
+            const resolvedInfo = { ...preset, days:shelfLife || preset.days, category:category || preset.category };
+            const item = VikiStock.insert(items, {item:name, quantity, location, unit, note, addedDate, resolvedInfo});
             saveInventory(items);
             void earnCashForRegistryAddition();
-            return {
-                message: `Added ${quantity} ${unit || 'unit'}(s) of ${normalizedName} to ${finalLocation} registry.`,
-                details: { name: normalizedName, quantity, unit: unit || 'unit', note: note || '', location: finalLocation, shelfLife: finalShelfLife, category: finalCategory, addedDate: receivedAt.toISOString(), daysLeft: Math.ceil(((receivedAt.getTime() + finalShelfLife * MS_PER_DAY) - getDeviceNow()) / MS_PER_DAY) }
-            };
+            return {message: `Added ${quantity} × ${name} to ${item.location}.`, details:item};
         }
-
         function useItem(name, quantity = 1, location = null, itemId = null) {
             const items = getInventory();
             const normalizedName = normalizeItemName(name);
@@ -3146,9 +2913,9 @@
             if (itemId) {
                 item = items.find(i => String(i.id) === String(itemId));
             } else if (location) {
-                item = items.find(i => i.name.toLowerCase() === normalizedName && i.location === location);
+                item = items.find(i => normalizeItemName(i.name) === normalizedName && i.location === location);
             } else {
-                item = items.find(i => i.name.toLowerCase() === normalizedName);
+                item = items.find(i => normalizeItemName(i.name) === normalizedName);
             }
 
             if (!item) return { error: `ERROR: ${name} not found in registry.` };
@@ -3177,15 +2944,15 @@
             if (itemId) {
                 item = items.find(i => String(i.id) === String(itemId));
             } else if (location) {
-                item = items.find(i => i.name.toLowerCase() === normalizedName && i.location === location);
+                item = items.find(i => normalizeItemName(i.name) === normalizedName && i.location === location);
             } else {
-                item = items.find(i => i.name.toLowerCase() === normalizedName);
+                item = items.find(i => normalizeItemName(i.name) === normalizedName);
             }
 
             if (!item) return { error: `ERROR: ${name} not found in registry.` };
 
             const oldShelfLife = item.shelfLife;
-            item.shelfLife = newShelfLife;
+            VikiStock.timeline(item, newShelfLife);
             saveInventory(items);
 
             return { message: `Modified degradation timeline for ${name}. Previous: ${oldShelfLife} days. Current: ${newShelfLife} days.` };
@@ -3335,74 +3102,12 @@
             renderInventory();
         }
 
-        function beginInventoryValueEdit(item, field) {
-            if (pendingQuestions) {
-                addMessage('Finish or cancel the current question before editing another asset.', 'assistant');
-                return;
-            }
-            const isQuantity = field === 'quantity';
-            const label = isQuantity ? 'quantity' : 'degradation timeline';
-            const currentValue = isQuantity ? item.quantity : item.shelfLife;
-            showPendingQuestions([{ type: 'number', placeholder: `NEW ${label.toUpperCase()}`, step: isQuantity ? 0.25 : 1 }], (answers) => {
-                const value = Number(answers[0]);
-                const valid = Number.isFinite(value) && (isQuantity ? value >= 0 : value > 0);
-                if (!valid) {
-                    addMessage(`I could not set ${item.name}'s ${label}. Enter ${isQuantity ? 'zero or a positive number' : 'a number greater than zero'}.`, 'error');
-                    return;
-                }
-                const items = getInventory();
-                const target = items.find(candidate => String(candidate.id) === String(item.id));
-                if (!target) {
-                    addMessage(`${item.name} is no longer in the registry.`, 'error');
-                    return;
-                }
-                const previous = isQuantity ? target.quantity : target.shelfLife;
-                target[field] = value;
-                target.lastModified = getDeviceNow().toISOString();
-                saveInventory(items);
-                addMessage(`Updated ${target.name} ${label} from ${previous} to ${value}${isQuantity ? ` ${target.unit || 'unit'}(s)` : ' days'}.`, 'assistant');
-            }, { summary: `${item.name.toUpperCase()} currently has ${currentValue}${isQuantity ? ` ${item.unit || 'unit'}(s)` : ' degradation days'}. Enter the new value or say CANCEL.` });
-        }
-
-        function attachLongPressEditor(element, item, field) {
-            let timer = null;
-            let startX = 0;
-            let startY = 0;
-            const cancel = () => {
-                if (timer) clearTimeout(timer);
-                timer = null;
-            };
-            element.tabIndex = 0;
-            element.title = `Long press to edit ${field === 'quantity' ? 'quantity' : 'degradation days'}`;
-            element.setAttribute('aria-label', `${element.textContent}. Long press or press Enter to edit.`);
-            element.addEventListener('pointerdown', event => {
-                startX = event.clientX;
-                startY = event.clientY;
-                cancel();
-                timer = setTimeout(() => {
-                    timer = null;
-                    beginInventoryValueEdit(item, field);
-                }, 650);
-            });
-            element.addEventListener('pointermove', event => {
-                if (Math.abs(event.clientX - startX) > 10 || Math.abs(event.clientY - startY) > 10) cancel();
-            });
-            ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => element.addEventListener(type, cancel));
-            element.addEventListener('click', event => event.stopPropagation());
-            element.addEventListener('keydown', event => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    beginInventoryValueEdit(item, field);
-                }
-            });
-        }
-
         function renderInventory() {
             if (registryView === 'reminders') { renderReminderRegistry(); return; }
             const list = document.getElementById('inventoryList');
             let items = getVisibleInventoryItems();
             const countEl = document.getElementById('itemCount');
-            countEl.textContent = `${items.length} asset(s)`;
+            countEl.textContent = `${items.length} ${items.length === 1 ? 'item' : 'items'}`;
             list.replaceChildren();
 
             if (items.length === 0) {
@@ -3419,129 +3124,24 @@
                 const emptyHint = document.createElement('div');
                 emptyHint.style.fontSize = '0.75rem';
                 emptyHint.style.marginTop = '8px';
-                emptyHint.textContent = 'Initialize registry with first entry';
+                emptyHint.textContent = 'Add your first item in Chat';
 
                 emptyState.append(emptyIcon, emptyMessage, emptyHint);
                 list.appendChild(emptyState);
                 return;
             }
 
-            items.forEach(item => {
-                let itemClass = '', timerClass = 'timer-ok', timerText = `${item.daysLeft} DAYS LEFT`;
-                if (item.daysLeft <= 0) { itemClass = 'expired'; timerClass = 'timer-critical'; timerText = 'DEGRADED'; }
-                else if (item.daysLeft <= 3) { itemClass = 'expiring'; timerClass = 'timer-warning'; }
-                else if (item.daysLeft > 7) { itemClass = 'fresh'; }
-
-                const inventoryItem = document.createElement('div');
-                inventoryItem.classList.add('inventory-item');
-                inventoryItem.classList.add(`location-${item.location}`);
-                inventoryItem.dataset.itemId = item.id;
-                if (itemClass) inventoryItem.classList.add(itemClass);
-                if (registryEditMode) {
-                    const editor = document.createElement('div');
-                    editor.className = 'registry-editor';
-                    const createField = (field, labelText, type, value) => {
-                        const label = document.createElement('label');
-                        label.className = 'registry-edit-field';
-                        label.appendChild(document.createTextNode(labelText));
-                        const input = document.createElement('input');
-                        input.className = 'registry-field';
-                        input.dataset.field = field;
-                        input.type = type;
-                        input.value = value;
-                        input.setAttribute('aria-label', `${item.name} ${field}`);
-                        if (type === 'number') input.min = field === 'quantity' ? '0' : '1';
-                        label.appendChild(input);
-                        return label;
-                    };
-                    const header = document.createElement('div');
-                    header.className = 'registry-editor-header';
-                    header.append(
-                        createField('name', 'ASSET NAME', 'text', item.name),
-                        createField('quantity', 'QUANTITY', 'number', item.quantity),
-                        createField('unit', 'UNIT', 'text', item.unit || 'unit')
-                    );
-                    const removeButton = document.createElement('button');
-                    removeButton.type = 'button';
-                    removeButton.className = 'config-button registry-remove';
-                    removeButton.textContent = 'REMOVE';
-                    removeButton.addEventListener('click', () => {
-                        const removing = inventoryItem.dataset.remove !== 'true';
-                        inventoryItem.dataset.remove = String(removing);
-                        inventoryItem.classList.toggle('pending-removal', removing);
-                        removeButton.textContent = removing ? 'RESTORE' : 'REMOVE';
-                    });
-                    header.append(createFavoriteButton(item, inventoryItem), removeButton);
-                    const metaEditor = document.createElement('div');
-                    metaEditor.className = 'registry-editor-meta';
-                    metaEditor.append(
-                        createField('category', 'CATEGORY', 'text', item.category),
-                        createField('location', 'LOCATION', 'text', item.location),
-                        createField('addedDate', 'STORED DATE / TIME', 'datetime-local', formatDateTimeLocal(item.addedDate))
-                    );
-                    const timelineEditor = document.createElement('div');
-                    timelineEditor.className = 'registry-editor-timeline';
-                    timelineEditor.append(
-                        createField('shelfLife', 'TOTAL DEGRADATION DAYS', 'number', item.shelfLife),
-                        createDegradationIndicator(item)
-                    );
-                    editor.append(header, metaEditor, timelineEditor);
-                    inventoryItem.appendChild(editor);
-                    list.appendChild(inventoryItem);
-                    return;
-                }
-
-                const itemHeader = document.createElement('div');
-                itemHeader.className = 'item-header';
-
-                const identity = document.createElement('div');
-
-                const location = document.createElement('span');
-                location.classList.add('item-location', `loc-${item.location}`);
-                location.textContent = item.location.toUpperCase();
-
-                const name = document.createElement('span');
-                name.className = 'item-name';
-                name.textContent = item.name.toUpperCase();
-
-                identity.append(location, name, createFavoriteButton(item));
-
-                const quantity = document.createElement('div');
-                quantity.className = 'item-qty';
-                quantity.textContent = `${item.quantity} ${item.unit || 'unit'}(s)`;
-                attachLongPressEditor(quantity, item, 'quantity');
-
-                itemHeader.append(identity, quantity);
-
-                const meta = document.createElement('div');
-                meta.className = 'item-meta';
-                meta.textContent = `CAT: ${item.category.toUpperCase()} | ADDED: ${new Date(item.addedDate).toLocaleDateString()}`;
-
-                const timer = document.createElement('div');
-                timer.classList.add('item-timer', timerClass);
-                const visual = getDegradationVisual(item);
-                timer.textContent = `${timerText} | ${visual.percent}% REMAINING | DEGRADATION: ${item.shelfLife} days`;
-                timer.style.color = visual.color;
-                timer.style.borderColor = visual.color;
-                attachLongPressEditor(timer, item, 'shelfLife');
-
-                inventoryItem.append(itemHeader, meta, timer);
-                list.appendChild(inventoryItem);
-            });
+            list.append(...items.map(item => VikiStock.row(item)));
         }
 
         function setRegistryView(view) {
             registryView = view === 'reminders' ? 'reminders' : 'assets';
-            if (registryEditMode) setRegistryEditMode(false);
             const reminders = registryView === 'reminders';
             const title = document.getElementById('registryTitleButton');
-            title.textContent = reminders ? 'NOTIFICATIONS' : 'ASSET_REGISTRY';
-            title.setAttribute('aria-label', reminders ? 'Switch to asset registry' : 'Switch to notification history');
+            title.textContent = reminders ? 'Notifications' : 'Your inventory';
             document.getElementById('filterCollapseButton').hidden = reminders;
             document.getElementById('filterContent').hidden = reminders || document.getElementById('filterCollapseButton').getAttribute('aria-expanded') !== 'true';
             document.getElementById('reminderFilterContent').hidden = !reminders;
-            document.getElementById('registryLockButton').hidden = reminders;
-            document.getElementById('saveRegistryButton').hidden = reminders;
             document.getElementById('exportRegistryButton').classList.toggle('registry-edit-action', !reminders);
             renderInventory();
             window.VikiInbox?.setVisible(reminders);
@@ -3556,156 +3156,10 @@
             return { percent, color: `hsl(${hue} 85% 55%)` };
         }
 
-        function createFavoriteButton(item, editor = null) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = `favorite-button${item.favorite ? ' active' : ''}`;
-            button.textContent = item.favorite ? '♥' : '♡';
-            button.title = item.favorite ? 'Disable custom degradation setting' : 'Always use this custom degradation timeline';
-            button.setAttribute('aria-label', button.title);
-            button.setAttribute('aria-pressed', String(Boolean(item.favorite)));
-            if (editor) editor.dataset.favorite = String(Boolean(item.favorite));
-            button.addEventListener('click', event => {
-                event.stopPropagation();
-                if (!editor) { toggleFavoriteItem(item.id); return; }
-                const favorite = editor.dataset.favorite !== 'true';
-                editor.dataset.favorite = String(favorite);
-                button.classList.toggle('active', favorite);
-                button.textContent = favorite ? '♥' : '♡';
-                button.setAttribute('aria-pressed', String(favorite));
-            });
-            return button;
-        }
-
-        function createDegradationIndicator(item) {
-            const visual = getDegradationVisual(item);
-            const indicator = document.createElement('div');
-            indicator.className = 'item-timer';
-            indicator.style.color = visual.color;
-            indicator.style.borderColor = visual.color;
-            indicator.textContent = `${item.daysLeft} DAYS LEFT | ${visual.percent}% REMAINING`;
-            return indicator;
-        }
-
-        function setRegistryEditMode(enabled) {
-            registryEditMode = enabled;
-            document.body.classList.toggle('registry-edit-mode', enabled);
-            const lockButton = document.getElementById('registryLockButton');
-            lockButton.textContent = enabled ? '🔓' : '🔒';
-            lockButton.setAttribute('aria-pressed', String(enabled));
-            lockButton.title = enabled ? 'Lock registry without saving' : 'Unlock manual registry editing';
-            renderInventory();
-        }
-
         function formatDateTimeLocal(value) {
             const date = new Date(value);
             const local = new Date(date.getTime() - date.getTimezoneOffset() * 60 * 1000);
             return local.toISOString().slice(0, 16);
-        }
-
-        function saveManualRegistry() {
-            const items = getInventory();
-            const editors = [...document.querySelectorAll('#inventoryList .inventory-item[data-item-id]')];
-            const removedIds = new Set(editors.filter(editor => editor.dataset.remove === 'true').map(editor => editor.dataset.itemId));
-            for (const editor of editors) {
-                const target = items.find(item => String(item.id) === editor.dataset.itemId);
-                if (!target || removedIds.has(editor.dataset.itemId)) continue;
-                const value = field => editor.querySelector(`[data-field="${field}"]`).value.trim();
-                const name = normalizeItemName(value('name'));
-                const quantity = Number(value('quantity'));
-                const shelfLife = Number(value('shelfLife'));
-                const location = value('location').toLowerCase();
-                const addedDate = new Date(value('addedDate'));
-                if (!name || !Number.isFinite(quantity) || quantity < 0 || !Number.isFinite(shelfLife) || shelfLife <= 0 || !['fridge', 'freezer', 'cupboard'].includes(location) || Number.isNaN(addedDate.getTime()) || addedDate > getDeviceNow()) {
-                    addMessage(`Manual registry save rejected for ${target.name}. Check name, quantity, location, shelf life, and stored date. Future dates are not allowed.`, 'error');
-                    return;
-                }
-                const favorite = editor.dataset.favorite === 'true';
-                Object.assign(target, { name, quantity, unit: value('unit') || 'unit', category: normalizeItemName(value('category')) || 'general', location, shelfLife, addedDate: addedDate.toISOString(), favorite, lastModified: getDeviceNow().toISOString() });
-            }
-            const retainedItems = items.filter(item => item.quantity > 0 && !removedIds.has(String(item.id)));
-            const rules = getFavoriteRules();
-            [...new Set(items.map(item => normalizeItemName(item.name)))].forEach(name => {
-                const favorite = retainedItems.find(item => item.favorite && normalizeItemName(item.name) === name);
-                if (favorite) rules[name] = { days: Number(favorite.shelfLife), location: favorite.location, category: favorite.category };
-                else delete rules[name];
-            });
-            databaseState.favoriteRules = rules;
-            queueLocalSave();
-            saveInventory(retainedItems);
-            setRegistryEditMode(false);
-            addMessage(`Manual registry changes saved.${removedIds.size ? ` Removed ${removedIds.size} item(s).` : ''}`, 'system');
-        }
-
-        // --- CHAT INTERFACE ---
-
-        function getSpeechSettings() {
-            try {
-                return { enabled: false, muted: false, voice: '', rate: 1, volume: 1, ...JSON.parse(localStorage.getItem(SPEECH_SETTINGS_KEY) || '{}') };
-            } catch (error) {
-                return { enabled: false, muted: false, voice: '', rate: 1, volume: 1 };
-            }
-        }
-
-        function saveSpeechSettings() {
-            const settings = {
-                enabled: document.getElementById('speechEnabled').checked,
-                muted: false,
-                voice: document.getElementById('speechVoice').value,
-                rate: Number(document.getElementById('speechRate').value),
-                volume: Number(document.getElementById('speechVolume').value)
-            };
-            localStorage.setItem(SPEECH_SETTINGS_KEY, JSON.stringify(settings));
-            if (!settings.enabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-            speechMuted = false;
-            addMessage(`Voice synthesis settings saved locally. Speech is ${settings.enabled ? 'enabled' : 'disabled'}.`, 'system');
-        }
-
-        function populateSpeechVoices() {
-            if (!('speechSynthesis' in window)) return;
-            availableSpeechVoices = window.speechSynthesis.getVoices();
-            const select = document.getElementById('speechVoice');
-            const selected = getSpeechSettings().voice;
-            const defaultOption = document.createElement('option');
-            defaultOption.value = '';
-            defaultOption.textContent = 'BROWSER DEFAULT';
-            const options = availableSpeechVoices.map(voice => {
-                const option = document.createElement('option');
-                option.value = voice.name;
-                option.textContent = `${voice.name.toUpperCase()} [${voice.lang}]`;
-                return option;
-            });
-            select.replaceChildren(defaultOption, ...options);
-            select.value = availableSpeechVoices.some(voice => voice.name === selected) ? selected : '';
-        }
-
-        function speakMessage(text) {
-            if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
-            const settings = getSpeechSettings();
-            if (!settings.enabled || speechMuted) return;
-            const utterance = new SpeechSynthesisUtterance(String(text).replace(/[\^_*`#]/g, ' '));
-            utterance.rate = settings.rate;
-            utterance.volume = settings.volume;
-            utterance.pitch = 0.9;
-            utterance.voice = availableSpeechVoices.find(voice => voice.name === settings.voice) || null;
-            window.speechSynthesis.speak(utterance);
-        }
-
-        function initializeSpeechSynthesis() {
-            const settings = getSpeechSettings();
-            speechMuted = false;
-            document.getElementById('speechEnabled').checked = settings.enabled;
-            document.getElementById('speechRate').value = settings.rate;
-            document.getElementById('speechVolume').value = settings.volume;
-            if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-                document.getElementById('speechEnabled').disabled = true;
-                document.getElementById('speechVoice').disabled = true;
-                document.getElementById('saveSpeechSettingsButton').disabled = true;
-                document.getElementById('speechSupportNote').textContent = 'Speech synthesis is not supported by this browser.';
-                return;
-            }
-            populateSpeechVoices();
-            window.speechSynthesis.addEventListener('voiceschanged', populateSpeechVoices);
         }
 
         function addMessage(text, type = 'assistant') {
@@ -3715,7 +3169,7 @@
             msg.className = `message ${renderedType}`;
 
             const safeText = String(text).replace(/\^/g, '');
-            if(window.VikiTerminal){VikiTerminal.render(msg,safeText,renderedType);chatArea.appendChild(msg);chatArea.scrollTop=chatArea.scrollHeight;if(renderedType==='assistant'||renderedType==='powered')speakMessage(safeText);return;}
+            if(window.VikiTerminal){VikiTerminal.render(msg,safeText,renderedType);chatArea.appendChild(msg);chatArea.scrollTop=chatArea.scrollHeight;return;}
             safeText.split('\n').forEach((line, idx) => {
                 if (idx > 0) msg.appendChild(document.createElement('br'));
                 msg.appendChild(document.createTextNode(line));
@@ -3723,7 +3177,6 @@
 
             chatArea.appendChild(msg);
             chatArea.scrollTop = chatArea.scrollHeight;
-            if (renderedType === 'assistant' || renderedType === 'powered' || renderedType === 'error') speakMessage(safeText);
         }
 
         function showTyping(show) {
@@ -3782,203 +3235,6 @@
             operatorTapTimer = setTimeout(() => { operatorTapCount = 0; }, 1200);
         }
 
-        function handleKeyPress(e) {
-            if (e.key === 'Enter') sendMessage();
-        }
-
-        // --- VOICE INPUT ---
-
-        function getWakeWordSettings() {
-            try {
-                const stored = JSON.parse(localStorage.getItem(WAKE_WORD_SETTINGS_KEY) || '{}');
-                return { enabled: false, name: 'VIKI', silenceSeconds: 4, ...stored };
-            } catch (error) { return { enabled: false, name: 'VIKI', silenceSeconds: 4 }; }
-        }
-
-        function loadWakeWordSettings() {
-            const settings = getWakeWordSettings();
-            document.getElementById('wakeWordEnabled').checked = settings.enabled;
-            document.getElementById('wakeWordName').value = settings.name || 'VIKI';
-            document.getElementById('voiceSilenceSeconds').value = settings.silenceSeconds || 4;
-        }
-
-        function saveWakeWordSettings() {
-            const settings = {
-                enabled: document.getElementById('wakeWordEnabled').checked,
-                name: document.getElementById('wakeWordName').value.trim() || 'VIKI',
-                silenceSeconds: Math.max(1, Math.min(30, Number(document.getElementById('voiceSilenceSeconds').value) || 4))
-            };
-            localStorage.setItem(WAKE_WORD_SETTINGS_KEY, JSON.stringify(settings));
-            document.getElementById('voiceSilenceSeconds').value = settings.silenceSeconds;
-            wakeWordArmed = false;
-            clearTimeout(recognitionRestartTimer);
-            if (isListening) recognition.stop();
-            else if (settings.enabled) scheduleWakeWordListening(250);
-            addMessage(`Wake word ${settings.enabled ? `enabled as “${settings.name}”` : 'disabled'}. Silence timeout: ${settings.silenceSeconds} seconds.`, 'system');
-        }
-
-        function resetVoiceSilenceTimer() {
-            clearTimeout(voiceSilenceTimer);
-            const seconds = getWakeWordSettings().silenceSeconds;
-            voiceSilenceTimer = setTimeout(() => {
-                if (isListening) recognition.stop();
-            }, seconds * 1000);
-        }
-
-        function scheduleWakeWordListening(delay = 500) {
-            clearTimeout(recognitionRestartTimer);
-            if (!getWakeWordSettings().enabled || document.hidden || !recognition || isListening || ['denied', 'processing'].includes(currentVoiceState)) return;
-            recognitionRestartTimer = setTimeout(() => {
-                try { recognition.start(); } catch (error) { /* Browser may still be closing the previous session. */ }
-            }, delay);
-        }
-
-        function signalWakeWord() {
-            document.body.classList.remove('voice-activated');
-            void document.body.offsetWidth;
-            document.body.classList.add('voice-activated');
-            setTimeout(() => document.body.classList.remove('voice-activated'), 700);
-            try {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContext) return;
-                const context = new AudioContext();
-                const oscillator = context.createOscillator();
-                const gain = context.createGain();
-                oscillator.frequency.value = 740;
-                gain.gain.setValueAtTime(0.08, context.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.12);
-                oscillator.connect(gain).connect(context.destination);
-                oscillator.start(); oscillator.stop(context.currentTime + 0.12);
-                oscillator.onended = () => context.close();
-            } catch (error) { /* The visual signal remains available when audio is blocked. */ }
-        }
-
-        function setVoiceState(state, message) {
-            currentVoiceState = state || 'standby';
-            const micButton = document.getElementById('micButton');
-            const voiceStatus = document.getElementById('voiceStatus');
-            const states = ['listening', 'processing', 'denied', 'unsupported'];
-
-            micButton.classList.remove(...states);
-            voiceStatus.classList.remove(...states);
-
-            if (state && state !== 'standby') {
-                micButton.classList.add(state);
-                voiceStatus.classList.add(state);
-            }
-
-            micButton.disabled = state === 'unsupported' || state === 'denied' || state === 'processing';
-            micButton.textContent = state === 'listening' ? 'STOP' : 'MIC';
-            micButton.setAttribute('aria-label', state === 'listening' ? 'Stop voice input' : 'Start voice input');
-            micButton.title = state === 'listening' ? 'Stop voice input' : 'Start voice input';
-            voiceStatus.textContent = `VOICE: ${message}`;
-        }
-
-        function initializeVoiceInput() {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SpeechRecognition) {
-                setVoiceState('unsupported', 'UNSUPPORTED BROWSER');
-                return;
-            }
-
-            recognition = new SpeechRecognition();
-            recognition.continuous = false;
-            recognition.interimResults = true;
-            recognition.lang = navigator.language || 'en-US';
-
-            recognition.onstart = () => {
-                isListening = true;
-                setVoiceState('listening', getWakeWordSettings().enabled ? 'WAKE WORD MONITORING' : 'LISTENING');
-                resetVoiceSilenceTimer();
-            };
-
-            recognition.onresult = (event) => {
-                resetVoiceSilenceTimer();
-                const transcript = Array.from(event.results)
-                    .map(result => result[0].transcript)
-                    .join(' ')
-                    .trim();
-                const finalResult = Array.from(event.results).every(result => result.isFinal);
-                if (finalResult) processRecognizedSpeech(transcript);
-            };
-
-            recognition.onerror = (event) => {
-                isListening = false;
-                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-                    setVoiceState('denied', 'PERMISSION DENIED');
-                    addMessage('Microphone permission denied. Enable browser microphone access to use voice input.', 'error');
-                } else {
-                    setVoiceState('standby', `ERROR: ${event.error.toUpperCase()}`);
-                }
-            };
-
-            recognition.onend = () => {
-                clearTimeout(voiceSilenceTimer);
-                isListening = false;
-                if (currentVoiceState !== 'denied' && currentVoiceState !== 'processing') setVoiceState('standby', 'STANDBY');
-                scheduleWakeWordListening();
-            };
-
-            setVoiceState('standby', 'READY');
-            scheduleWakeWordListening(750);
-        }
-
-        function toggleVoiceInput() {
-            if (!recognition) return;
-            if (isListening) {
-                recognition.stop();
-                setVoiceState('processing', 'PROCESSING TRANSCRIPT');
-                return;
-            }
-
-            try {
-                recognition.start();
-            } catch (error) {
-                setVoiceState('standby', 'READY');
-            }
-        }
-
-        async function handleVoiceTranscript(transcript) {
-            const input = document.getElementById('messageInput');
-            if (!transcript) {
-                setVoiceState('standby', 'NO SPEECH DETECTED');
-                return;
-            }
-
-            input.value = transcript;
-            setVoiceState('processing', 'EXECUTING TRANSCRIPT');
-            await sendMessage();
-            setVoiceState('standby', 'READY');
-            scheduleWakeWordListening();
-        }
-
-        function processRecognizedSpeech(transcript) {
-            const settings = getWakeWordSettings();
-            if (!settings.enabled) { handleVoiceTranscript(transcript); return; }
-            const wakeNames = settings.name.toLowerCase() === 'viki' ? ['viki', 'vicky', 'vicki'] : [settings.name.toLowerCase()];
-            const lower = transcript.toLowerCase();
-            const matchedName = wakeNames.find(name => lower.includes(name));
-            if (!wakeWordArmed && !matchedName) {
-                setVoiceState('listening', 'WAKE WORD MONITORING');
-                return;
-            }
-            let command = transcript;
-            if (matchedName) {
-                const index = lower.indexOf(matchedName);
-                command = transcript.slice(index + matchedName.length).replace(/^[,.:;\s-]+/, '').trim();
-                wakeWordArmed = true;
-                signalWakeWord();
-            }
-            if (!command) {
-                setVoiceState('listening', 'AWAKE — SPEAK COMMAND');
-                resetVoiceSilenceTimer();
-                return;
-            }
-            wakeWordArmed = false;
-            if (isListening) recognition.stop();
-            handleVoiceTranscript(command);
-        }
-
         // --- PENDING QUESTIONS SYSTEM ---
 
         function formatInventoryOption(item) {
@@ -4013,7 +3269,7 @@
             const activePending = pendingQuestions;
             const answers = activePending.questions.map(q => {
                 if (q.type === 'number') {
-                    const parsed = parseFloat(reply);
+                    const parsed = Number(reply);
                     return parsed;
                 }
                 const normalizedReply = reply.toLowerCase();
@@ -4034,7 +3290,7 @@
 
         function getMatchingItems(name, location = null) {
             const normalizedName = normalizeItemName(name);
-            return getInventory().filter(item => item.name.toLowerCase() === normalizedName && (!location || item.location === location));
+            return getInventory().filter(item => normalizeItemName(item.name) === normalizedName && (!location || item.location === location));
         }
 
         function buildItemSelectionQuestion(matches) {
@@ -4081,16 +3337,20 @@
         async function sendMessage() {
             const input = document.getElementById('messageInput');
             const text = input.value.trim();
-            if (!text) return;
-            if (/^(?:help|commands|list commands|show commands)[.!?]*$/i.test(text)) { input.value = ''; VikiHelp.showGuide(); return; }
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            if (!text || VikiComposer.busy) return;
+            if (!pendingQuestions && VikiComposer.beforeSend(text)) return;
+            const selectedId = VikiComposer.takeSelection();
+            VikiComposer.clear();
+            if (/^(?:help|commands|list commands|show commands)[.!?]*$/i.test(text)) { VikiHelp.showGuide(); return; }
             const requestSequence = ++commandSequence;
             if (pendingQuestions) {
                 input.value = '';
                 addMessage(text, 'user');
-                if (/^(?:cancel|no|stop|never mind)$/i.test(text)) cancelPendingQuestions();
-                else if (pendingQuestions.handleReply) pendingQuestions.handleReply(text);
-                else submitPendingQuestions(text);
+                try {
+                    if (/^(?:cancel|no|stop|never mind)$/i.test(text)) cancelPendingQuestions();
+                    else if (pendingQuestions.handleReply) pendingQuestions.handleReply(text);
+                    else submitPendingQuestions(text);
+                } catch (error) { addMessage(error.message, 'error'); }
                 return;
             }
 
@@ -4100,7 +3360,7 @@
 
             let localResponse;
             try {
-                localResponse = await handleLocalCommand(text);
+                localResponse = await handleLocalCommand(text, selectedId);
             } catch (error) {
                 localResponse = { message: error.message || 'Unexpected command-processing anomaly.', error: true };
             }
@@ -4157,7 +3417,7 @@
         }
 
         function extractAddedDatePhrase(text) {
-            const relativeDate = '(today|yesterday|(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\s+days?\\s+ago)';
+            const relativeDate = '(today|yesterday|(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\s+(?:days?|weeks?)\\s+ago)';
             const attributionPattern = new RegExp(`(?:\\s*[,.;]\\s*|\\s+)(?:(?:which|that)\\s+)?(?:i\\s+)?(?:bought|purchased|got|received|stored)(?:\\s+it)?\\s+(?:from\\s+)?${relativeDate}(?=\\s+(?:to|in)\\s+(?:the\\s+)?(?:fridge|freezer|cupboard)\\b|\\s+(?:with|note|notes?)\\b|[.!?]*$)`, 'i');
             const bareRelativePattern = new RegExp(`\\s+(?:from\\s+)?${relativeDate}(?=\\s+(?:to|in)\\s+(?:the\\s+)?(?:fridge|freezer|cupboard)\\b|\\s+(?:with|note|notes?)\\b|[.!?]*$)`, 'i');
             const match = text.match(attributionPattern) || text.match(bareRelativePattern);
@@ -4168,7 +3428,7 @@
             else if (phrase !== 'today') daysAgo = parseCommandQuantity(phrase.match(/^(\d+|\w+)/)[1]);
             if (!Number.isFinite(daysAgo) || daysAgo < 0) return { text, addedDate: null };
             const added = getDeviceNow();
-            added.setDate(added.getDate() - daysAgo);
+            added.setDate(added.getDate() - daysAgo * (phrase.includes('week') ? 7 : 1));
             return { text: `${text.slice(0, match.index)}${text.slice(match.index + match[0].length)}`.replace(/\s+/g, ' ').trim(), addedDate: added.toISOString() };
         }
 
@@ -4181,13 +3441,13 @@
             let match;
 
             if (mode === 'add') {
-                match = clean.match(new RegExp(`^(?:add|added|bought|got|purchased|received|stored)\\s+(?:${quantityPattern}\\s+)?(?:${unitPattern}\\s+(?:of\\s+)?)?(.+?)(?:\\s+to\\s+${locations})?(?:\\s+(?:with|note|notes?)\\s+(.+))?$`, 'i'));
+                match = clean.match(new RegExp(`^(?:add|added|bought|got|purchased|received|stored)\\s+(?:${quantityPattern}\\s+)?(?:${unitPattern}\\s+(?:of\\s+)?)?(.+?)(?:\\s+(?:to|in)\\s+${locations})?(?:\\s+(?:with|note|notes?)\\s+(.+))?$`, 'i'));
                 if (!match) return null;
-                return { quantity: parseCommandQuantity(match[1]), unit: normalizeUnit(match[2]), item: normalizeItemName(match[3]), location: match[4] || null, note: (match[5] || '').trim(), addedDate: datedInput.addedDate };
+                return { quantity: parseCommandQuantity(match[1]), unit: normalizeUnit(match[2]), item: match[3].trim(), location: match[4] || null, note: (match[5] || '').trim(), addedDate: datedInput.addedDate };
             }
 
             if (mode === 'use') {
-                match = clean.match(new RegExp(`^(use|used|ate|consume|consumed|remove|removed|toss|tossed|throw away|threw away)\\s+(?:(all)\\s+)?(?:${quantityPattern}\\s+)?(?:${unitPattern}\\s+)?(?:of\\s+)?(?:the\\s+)?(.+?)(?:\\s+from\\s+${locations})?$`, 'i'));
+                match = clean.match(new RegExp(`^(use|used|ate|consume|consumed|toss|tossed|throw away|threw away)\\s+(?:(all)\\s+)?(?:${quantityPattern}\\s+)?(?:${unitPattern}\\s+)?(?:of\\s+)?(?:the\\s+)?(.+?)(?:\\s+from\\s+${locations})?$`, 'i'));
                 if (!match) return null;
                 return {
                     verb: match[1].toLowerCase(),
@@ -4221,29 +3481,12 @@
             return parsed.every(Boolean) ? parsed : null;
         }
 
-        function formatBatchList(entries) {
-            return entries.map(entry => {
-                const info = entry.resolvedInfo || getAssetInfo(entry.item);
-                return `${entry.quantity || 1} ${entry.unit || 'unit'}(s) ${entry.item} — ${info.days || '?'} DAYS / ${(entry.location || info.location || 'unset').toUpperCase()}${info.customFavorite ? ' / CUSTOM' : ' / PRESET'}`;
-            }).join('\n');
-        }
-
-        function parseBatchRevision(text) {
-            const prefixed = /^(?:add|added|bought|got|purchased|received|stored)\s+/i.test(text.trim()) ? text.trim() : `add ${text.trim()}`;
-            return parseBatchAddCommands(prefixed);
-        }
-
-        function requiresPoweredAdditionParsing(entries) {
-            return entries.some(entry => entry.item.trim().split(/\s+/).length > 1);
-        }
-
-        function saveResolvedPreset(name, info, tags = []) {
-            const normalized = normalizeItemName(name);
+        function saveResolvedPreset(name, info) {
+            const normalized = name.split(':')[0].trim().toLowerCase();
             addAssetToDatabase(normalized, {
-                days: Math.round(Number(info.days)),
+                days: Math.max(1, Math.round(Number(info.days))),
                 category: normalizeItemName(info.category) || 'general',
                 location: info.location || localStorage.getItem(FALLBACK_LOCATION_KEY) || 'fridge',
-                tags: [...new Set([normalized, ...tags.map(normalizeItemName)].filter(Boolean))]
             });
             renderSortingRules();
             return getAssetInfo(normalized);
@@ -4260,6 +3503,11 @@
         function askForPresetDays(entries, index, done) {
             if (index >= entries.length) { done(); return; }
             const entry = entries[index];
+            const known = getAssetInfo(entry.item);
+            if (known.presetMatched) {
+                entry.resolvedInfo = known;
+                return askForPresetDays(entries, index + 1, done);
+            }
             showPendingQuestions([{ type: 'number', placeholder: `SHELF-LIFE DAYS FOR ${entry.item.toUpperCase()}`, step: 1 }], answers => {
                 const days = Number(answers[0]);
                 if (!Number.isFinite(days) || days <= 0) { addMessage('Enter a shelf-life greater than zero days.', 'error'); askForPresetDays(entries, index, done); return; }
@@ -4268,37 +3516,30 @@
             }, { summary: `${entry.item.toUpperCase()} is not in Tags & Preset Info. How many shelf-life days should VIKI save for this item?`, cancelMessage: 'Addition cancelled. No inventory items were added.' });
         }
 
-        async function prepareBatchAddition(entries) {
+        async function prepareBatchAddition(entries, forceReview = false) {
             const missing = [];
-            entries.forEach(entry => {
+            for (const entry of entries) {
                 const info = getAssetInfo(entry.item);
                 if (info.presetMatched) entry.resolvedInfo = info;
                 else missing.push(entry);
-            });
-            if (missing.length === 0) { showBatchAddConfirmation(entries); return; }
-            if (isLLMDisabled()) { askForPresetDays(missing, 0, () => showBatchAddConfirmation(entries)); return; }
-            try {
-                for (const entry of missing) entry.resolvedInfo = await getPoweredPreset(entry);
-                showBatchAddConfirmation(entries);
-            } catch (error) {
-                addMessage(`${error.message} Enter shelf-life days for the unresolved item(s).`, 'error');
-                const unresolved = missing.filter(entry => !entry.resolvedInfo);
-                askForPresetDays(unresolved, 0, () => showBatchAddConfirmation(entries));
             }
+            if (!missing.length && !forceReview) return VikiStock.publish(entries);
+            if (!missing.length) return showBatchAddConfirmation(entries);
+            const unresolved = [];
+            for (const entry of missing) {
+                try {
+                    const base = entry.item.split(':')[0].trim();
+                    if (!getAssetInfo(base).presetMatched && !isLLMDisabled()) await getPoweredPreset({item:base,location:entry.location});
+                    const info = getAssetInfo(base);
+                    if (info.presetMatched) entry.resolvedInfo = info;
+                    else unresolved.push(entry);
+                } catch { unresolved.push(entry); }
+            }
+            askForPresetDays(unresolved, 0, () => showBatchAddConfirmation(entries));
         }
 
-        async function resolveUnknownAddition(parsed) {
-            if (isLLMDisabled()) {
-                askForPresetDays([parsed], 0, () => showBatchAddConfirmation([parsed]));
-                return;
-            }
-            try {
-                parsed.resolvedInfo = await getPoweredPreset(parsed);
-                showBatchAddConfirmation([parsed]);
-            } catch (error) {
-                addMessage(`${error.message} Enter shelf-life days instead.`, 'error');
-                askForPresetDays([parsed], 0, () => showBatchAddConfirmation([parsed]));
-            }
+        function formatBatchList(entries) {
+            return entries.map(e => `${e.item} × ${e.quantity || 1} · ${e.location || e.resolvedInfo.location} · ${e.resolvedInfo.days} days`).join('\n');
         }
 
         function showBatchAddConfirmation(entries) {
@@ -4308,19 +3549,13 @@
                 handleReply(reply) {
                     if (/^(?:yes|confirm|confirmed|correct|proceed|add them)$/i.test(reply.trim())) {
                         pendingQuestions = null;
-                        entries.forEach(entry => {
-                            const info = entry.resolvedInfo || getAssetInfo(entry.item);
-                            if (!info.presetMatched || !Number(info.days)) throw new Error(`No saved preset exists for ${entry.item}.`);
-                            addItem(entry.item, entry.quantity || 1, entry.location || info.location, Number(info.days), info.category, entry.unit, entry.note, entry.addedDate);
-                        });
-                        renderInventory();
-                        addMessage(formatBatchList(entries), 'assistant');
+                        VikiStock.publish(entries);
                         return;
                     }
 
-                    const revision = parseBatchRevision(reply);
+                    const revision = parseBatchAddCommands(/^add /i.test(reply) ? reply : 'add ' + reply);
                     if (revision) {
-                        prepareBatchAddition(revision).catch(error => addMessage(error.message, 'error'));
+                        prepareBatchAddition(revision, true).catch(error => addMessage(error.message, 'error'));
                         return;
                     }
                     addMessage(`I could not read that adjustment. Send the complete revised list separated by commas.\n\n${formatBatchList(entries)}`, 'assistant');
@@ -4391,7 +3626,7 @@
         function moveItem(name, destination, itemId = null) {
             const items = getInventory();
             const normalizedName = normalizeItemName(name);
-            const matches = itemId ? items.filter(i => String(i.id) === String(itemId)) : items.filter(i => i.name.toLowerCase() === normalizedName);
+            const matches = itemId ? items.filter(i => String(i.id) === String(itemId)) : items.filter(i => normalizeItemName(i.name) === normalizedName);
             if (matches.length === 0) return { error: `ERROR: ${name} not found in registry.` };
             if (matches.length > 1) return { error: `ERROR: ${name} exists in multiple locations. Specify source location before transfer.` };
             matches[0].location = destination;
@@ -4582,7 +3817,12 @@
 
         function cashGameFeedback(message) { document.getElementById('cashProfileStatus').textContent = message; return {type:'pending'}; }
 
-        async function handleLocalCommand(text) {
+        async function handleLocalCommand(text, selectedId) {
+            if (VikiComposer.handles(text)) {
+                try { await VikiComposer.run(text, selectedId); }
+                catch (error) { addMessage(error.message, 'error'); }
+                return {type:'pending'};
+            }
             const lower = text.toLowerCase();
             if (/^(?:help|commands|list commands|show commands)[.!?]*$/i.test(text.trim())) { VikiHelp.showGuide(); return {type: 'pending'}; }
 
@@ -4622,12 +3862,6 @@
             if (articleFollowUp) return createPoweredArticleResponse(text, Number(articleFollowUp[1]));
             if (/^(?:(?:please\s+)?(?:give me\s+)?(?:a\s+)?daily briefing(?:\s+please)?|daily|today's briefing|todays briefing|(?:show|give|tell) me (?:today's |todays )?(?:briefing|headlines|world news)|(?:what(?:'s| is| are) )?(?:today's |todays )?(?:headlines|world news|news articles))[.!?]*$/i.test(text.trim())) return createPoweredNewsResponse(text);
             if (/^(?:(?:please\s+)?(?:show|give|tell) me\s+)?(?:(?:what(?:'s|s| is| will be)|how(?:'s|s| is))\s+)?(?:the\s+)?(?:weather|forecast|temperature|chance of (?:rain|snow)|will it (?:rain|snow))(?:\s+(?:today|tonight|tomorrow|this week|outside|in .+))?[.!?]*$/i.test(text.trim())) return createPoweredWeatherResponse(text);
-
-            const batchAdds = parseBatchAddCommands(text);
-            if (batchAdds) {
-                await prepareBatchAddition(batchAdds);
-                return { type: 'pending' };
-            }
 
             // Inventory view controls
             const locationCommand = lower.match(/(?:show|display|filter)(?: only)?\s+(fridge|freezer|cupboard)(?:\s+(?:items|assets))?/i);
@@ -4672,32 +3906,10 @@
                 return { message: `Display parameters updated. Sorting by ${sort.replace('recent', 'recently added').toUpperCase()}.` };
             }
 
-            // Phrase-aware add/use/move commands
-            const addParsed = parseInventoryPhrase(text, 'add');
-            if (addParsed) {
-                const item = addParsed.item;
-                const assetInfo = getAssetInfo(item);
-                if (assetInfo.customFavorite) {
-                    const summary = `Add ${addParsed.quantity || 1} ${addParsed.unit || 'unit'}(s) of ${item}.\nLocation: ${(addParsed.location || assetInfo.location).toUpperCase()}.\nDegradation timeline: ${assetInfo.days} days using the favorited custom setting.`;
-                    showFinalConfirmation(summary, () => {
-                        const result = addItem(item, addParsed.quantity || 1, addParsed.location || assetInfo.location, assetInfo.days, assetInfo.category, addParsed.unit, addParsed.note, addParsed.addedDate);
-                        addMessage(`${result.message} Favorited custom degradation setting applied.`, 'assistant');
-                    }, `${item} was not added.`);
-                    return { type: 'pending' };
-                }
-                if (assetInfo.inferred) {
-                    await resolveUnknownAddition(addParsed);
-                    return { type: 'pending' };
-                }
-                const result = addItem(item, addParsed.quantity || 1, addParsed.location || assetInfo.location, null, null, addParsed.unit, addParsed.note, addParsed.addedDate);
-                const inference = !addParsed.location ? ' VIKI selected this location using saved sorting rules and preset food logic.' : '';
-                return { message: `${result.message} Location: ${result.details.location.toUpperCase()}. Category: ${result.details.category.toUpperCase()}. Degradation timeline: ${result.details.shelfLife} days.${inference} Current status: ${result.details.daysLeft} days until degradation.` };
-            }
-
-            const wholeRegistryRemoval = /^(?:(?:please|can you|could you|would you)\s+)*(?:delete|remove|clear|discard|empty|wipe|get rid of)\s+(?:(?:out|away|all of)\s+)?(?:everything|all|the whole inventory|the entire inventory|all items|all assets)(?:\s+(?:from|in)\s+(?:the\s+)?(?:inventory|registry))?[.!?]*$/i.test(text.trim());
+            const wholeRegistryRemoval = /^(?:(?:please|can you|could you|would you)\s+)*(?:delete|clear|discard|empty|wipe|get rid of)\s+(?:(?:out|away|all of)\s+)?(?:everything|all|the whole inventory|the entire inventory|all items|all assets)(?:\s+(?:from|in)\s+(?:the\s+)?(?:inventory|registry))?[.!?]*$/i.test(text.trim());
             const useParsed = wholeRegistryRemoval ? null : parseInventoryPhrase(text, 'use');
             if (useParsed) {
-                const removalVerb = /^(?:remove|removed|toss|tossed|throw away|threw away)$/.test(useParsed.verb);
+                const removalVerb = /^(?:toss|tossed|throw away|threw away)$/.test(useParsed.verb);
                 const buildConsumeConfirmation = (quantity, itemName = useParsed.item) => {
                     const matches = getMatchingItems(itemName, useParsed.location);
                     if (matches.length === 0) return requestRemovalSpellingCorrection(itemName, correctedName => {
@@ -4812,9 +4024,8 @@
                 }
             }
 
-
             // Explicit removal
-            const clearInventoryMatch = lower.match(/^(?:(?:please|can you|could you|would you)\s+)*(?:delete|remove|clear|discard|empty|wipe|get rid of)\s+(?:(?:out|away|all of)\s+)?(?:everything|all|the whole inventory|the entire inventory|all items|all assets)(?:\s+(?:from|in)\s+(?:the\s+)?(?:inventory|registry))?[.!?]*$/i);
+            const clearInventoryMatch = lower.match(/^(?:(?:please|can you|could you|would you)\s+)*(?:delete|clear|discard|empty|wipe|get rid of)\s+(?:(?:out|away|all of)\s+)?(?:everything|all|the whole inventory|the entire inventory|all items|all assets)(?:\s+(?:from|in)\s+(?:the\s+)?(?:inventory|registry))?[.!?]*$/i);
             if (clearInventoryMatch) {
                 const itemCount = getInventory().length;
                 if (itemCount === 0) return { message: 'The registry is already empty.' };
@@ -4852,33 +4063,13 @@
                 });
             }
 
-            // Status/Expiring
-            if (lower.includes('expiring') || lower.includes('degradation') || lower.includes('status')) {
-                const expiring = getExpiringItems().filter(i => i.daysLeft <= 3);
-                if (expiring.length === 0) return { message: "All nutritional assets within acceptable parameters. No immediate degradation detected." };
-                return { message: `CRITICAL ASSETS APPROACHING DEGRADATION:\n${expiring.map(i => `• ${i.name.toUpperCase()}: ${i.quantity} ${i.unit || 'unit'}(s) in ${i.location.toUpperCase()}, T-${i.daysLeft} days until degradation`).join('\n')}` };
+            const urgent = /expiring|degradation|status/.test(lower);
+            if (urgent || /full inventory|all assets|registry/.test(lower)) {
+                const items = getExpiringItems().filter(item => !urgent || item.daysLeft <= 3);
+                if (!items.length) return {message:urgent ? 'Nothing due in the next three days.' : 'Inventory empty.'};
+                VikiStock.report(urgent ? 'Due within 3 days' : 'Inventory', items);
+                return {type:'pending'};
             }
-
-            // Full inventory
-            if (lower.includes('full inventory') || lower.includes('all assets') || lower.includes('registry')) {
-                const items = getInventory();
-                if (items.length === 0) return { message: "Registry empty. No assets detected." };
-
-                const byLocation = {};
-                items.forEach(i => { if (!byLocation[i.location]) byLocation[i.location] = []; byLocation[i.location].push(i); });
-
-                let output = "CURRENT ASSET REGISTRY:\n";
-                for (const [loc, locItems] of Object.entries(byLocation)) {
-                    output += `\n[${loc.toUpperCase()}]:\n`;
-                    output += locItems.map(i => {
-                        const expiring = getExpiringItems().find(e => e.id === i.id);
-                        const status = expiring.daysLeft <= 3 ? ' ⚠ DEGRADING' : '';
-                        return `• ${i.name.toUpperCase()}: ${i.quantity} ${i.unit || 'unit'}(s) | ${i.shelfLife}d timeline | T-${expiring.daysLeft}d${status}`;
-                    }).join('\n');
-                }
-                return { message: output };
-            }
-
             // Forgetting/Old items
             if (lower.includes('forgetting') || lower.includes('neglected') || lower.includes('unused')) {
                 const items = getExpiringItems();
@@ -4891,7 +4082,7 @@
             const analyzeMatch = lower.match(/(?:analyze|check|tell me about|status of)\s+(?:the\s+)?([\w\s-]+)/i);
             if (analyzeMatch) {
                 const itemName = normalizeItemName(analyzeMatch[1]);
-                const items = getInventory().filter(i => i.name.toLowerCase() === itemName);
+                const items = getInventory().filter(i => normalizeItemName(i.name) === itemName);
                 if (items.length === 0) return { message: `ERROR: ${itemName} not found in registry.` };
                 if (items.length > 1) {
                     showPendingQuestions([buildItemSelectionQuestion(items)], answers => {
@@ -4941,7 +4132,6 @@
                 return { message: `${localDetails}\nWeb-supported analysis unavailable: ${error.message}`, error: true };
             }
         }
-
 
         function getInventorySnapshot() {
             return getExpiringItems().map(item => ({
@@ -4997,8 +4187,8 @@
                 if (action.quantity !== undefined) target.quantity = Number(action.quantity);
                 if (action.category) target.category = action.category;
                 if (action.location) target.location = action.location;
-                if (action.shelfLife !== undefined) target.shelfLife = Number(action.shelfLife);
                 if (action.addedDate) target.addedDate = new Date(action.addedDate).toISOString();
+                VikiStock.timeline(target, action.shelfLife ?? target.sealedDays ?? target.shelfLife);
                 target.lastModified = getDeviceNow().toISOString();
                 saveInventory(items);
                 return `Modified ${target.name}. Original added date preserved unless explicitly changed.`;
@@ -5031,17 +4221,6 @@
                     document.getElementById('fallbackLocation').value = settings.fallbackLocation;
                     localStorage.setItem(FALLBACK_LOCATION_KEY, settings.fallbackLocation);
                 }
-                if (settings.matchingPriority !== undefined) {
-                    if (!['exact_first', 'tags_first'].includes(settings.matchingPriority)) throw new Error('Matching priority rejected.');
-                    document.getElementById('matchingPriority').value = settings.matchingPriority;
-                    localStorage.setItem(MATCHING_PRIORITY_KEY, settings.matchingPriority);
-                }
-                const speech = getSpeechSettings();
-                if (typeof settings.speechEnabled === 'boolean') speech.enabled = settings.speechEnabled;
-                if (settings.speechRate !== undefined) speech.rate = Math.min(1.5, Math.max(0.6, Number(settings.speechRate)));
-                if (settings.speechVolume !== undefined) speech.volume = Math.min(1, Math.max(0, Number(settings.speechVolume)));
-                localStorage.setItem(SPEECH_SETTINGS_KEY, JSON.stringify(speech));
-                initializeSpeechSynthesis();
                 return 'Application settings updated.';
             }
             return 'No operation executed.';
@@ -5066,13 +4245,13 @@
             const addActions = payload.actions.filter(action => action.type === 'add_item');
             if (addActions.length > 0 && addActions.length === payload.actions.length) {
                 prepareBatchAddition(addActions.map(action => ({
-                    item: normalizeItemName(action.name),
+                    item: action.name,
                     quantity: Number(action.quantity) > 0 ? Number(action.quantity) : 1,
                     unit: normalizeUnit(action.unit),
                     location: action.location || null,
                     note: action.note || '',
                     addedDate: action.addedDate || null
-                }))).catch(error => addMessage(error.message, 'error'));
+                })), true).catch(error => addMessage(error.message, 'error'));
                 return '';
             }
             const riskyActions = payload.actions.map((action, actionIndex) => ({ action, actionIndex, reasons: getActionConfirmationReasons(action) })).filter(entry => entry.reasons.length > 0);
@@ -5115,7 +4294,6 @@
             return [payload.message, ...results.map(result => `ACTION_LOG: ${result}`)].join('\n');
         }
 
-
         async function callAI(userMessage, options = {}) {
             if (isLLMDisabled()) throw new Error('NO_LLM mode is active. Powered requests are disabled.');
             setPoweredState(true);
@@ -5134,7 +4312,8 @@
             if (!useLocal && !apiKey) throw new Error('API key required. Enter in configuration panel.');
 
             const inventory = getInventorySnapshot();
-            const sortingContext = `Household sorting rules JSON: ${JSON.stringify(getAssetDatabase())}. Editable application settings JSON: ${JSON.stringify({ fallbackLocation: localStorage.getItem(FALLBACK_LOCATION_KEY) || 'fridge', matchingPriority: localStorage.getItem(MATCHING_PRIORITY_KEY) || 'exact_first', ...getSpeechSettings() })}. Infer missing quantity as 1 and infer location/category/shelf life from these rules or ordinary food-storage knowledge; do not ask for clarification when a reasonable choice exists.`;
+            const relevant = Object.entries(getAssetDatabase()).filter(([name]) => userMessage.toLowerCase().includes(name.toLowerCase()));
+            const sortingContext = `Relevant household presets: ${JSON.stringify(Object.fromEntries(relevant))}. Default quantity 1. Default location ${localStorage.getItem(FALLBACK_LOCATION_KEY) || 'fridge'}.`;
             const inventoryContext = `${inventory.length > 0 ? `Current registry JSON: ${JSON.stringify(inventory)}` : 'Registry empty.'}\n${sortingContext}`;
             const deviceContext = `Device date/time: ${getDeviceNow().toString()}. Device ISO timestamp: ${getDeviceNow().toISOString()}.`;
 
@@ -5237,7 +4416,6 @@
         document.getElementById('createCashProfileButton').addEventListener('click', createCashProfile);
         document.getElementById('cashProfileSelect').addEventListener('change', previewCashProfile);
         document.getElementById('saveCashProfileButton').addEventListener('click', saveCashProfile);
-        document.getElementById('saveSpeechSettingsButton').addEventListener('click', saveSpeechSettings);
         document.getElementById('moneyIndicator').addEventListener('click', openSlotMachine);
         document.getElementById('openSlotMachineButton').addEventListener('click', openSlotMachine);
         document.getElementById('closeSlotMachineButton').addEventListener('click', closeSlotMachine);
@@ -5320,7 +4498,6 @@
         });
         document.getElementById('useLocalAI').addEventListener('change', updateStatus);
         document.getElementById('disableLLM').addEventListener('change', updateStatus);
-        document.getElementById('matchingPriority').addEventListener('change', (e) => localStorage.setItem(MATCHING_PRIORITY_KEY, e.target.value));
         document.getElementById('fallbackLocation').addEventListener('change', (e) => localStorage.setItem(FALLBACK_LOCATION_KEY, e.target.value));
         window.addEventListener('viki-native-resume', refreshNotificationSchedule);
         window.addEventListener('viki-native-error', event => addMessage(String(event.detail), 'error'));
@@ -5340,12 +4517,7 @@
         document.getElementById('uploadSupabaseButton').addEventListener('click', () => persistRemoteState().catch(error => setSupabaseStatus(error.message, true)));
         document.getElementById('exportDataButton').addEventListener('click', exportData);
         document.getElementById('exportRegistryButton').addEventListener('click', exportData);
-        document.getElementById('registryLockButton').addEventListener('click', () => setRegistryEditMode(!registryEditMode));
-        document.getElementById('vikiLogo').addEventListener('click', toggleMobileRegistry);
-        document.getElementById('registryTitleButton').addEventListener('click', () => setRegistryView(registryView === 'assets' ? 'reminders' : 'assets'));
-        document.getElementById('saveRegistryButton').addEventListener('click', saveManualRegistry);
         document.getElementById('saveEmailSettingsButton').addEventListener('click', saveEmailSettings);
-        document.getElementById('saveWakeWordSettingsButton').addEventListener('click', saveWakeWordSettings);
         document.getElementById('saveDailySettingsButton').addEventListener('click', saveDailySettings);
         document.getElementById('customQuickCommandButton').addEventListener('click', runCustomQuickCommand);
         document.getElementById('saveCustomQuickCommandButton').addEventListener('click', saveCustomQuickCommand);
@@ -5353,14 +4525,13 @@
         document.getElementById('reminderRecipientFilter').addEventListener('change', renderReminderRegistry);
         document.getElementById('importDataButton').addEventListener('click', () => window.VikiNative ? VikiNative.importBackup() : document.getElementById('importDataInput').click());
         document.getElementById('importDataInput').addEventListener('change', (e) => importDataFromFile(e.target.files[0]));
-        document.getElementById('saveRulesButton').addEventListener('click', saveSortingRules);
+        document.getElementById('presetSearch').addEventListener('input', renderSortingRules);
+        document.getElementById('newPresetButton').addEventListener('click', () => VikiStock.editPreset());
         document.getElementById('resetRulesButton').addEventListener('click', resetSortingRules);
         ['inventorySearch', 'categoryFilter', 'statusFilter', 'quantityFilter', 'ageFilter', 'daysMinFilter', 'daysMaxFilter', 'addedAfterFilter', 'addedBeforeFilter', 'inventorySort'].forEach(id => {
             document.getElementById(id).addEventListener('input', renderInventory);
             document.getElementById(id).addEventListener('change', renderInventory);
         });
-        mobileLayoutQuery.addEventListener('change', syncMobileRegistryLayout);
-        syncMobileRegistryLayout();
     </script>
 </body>
 </html>

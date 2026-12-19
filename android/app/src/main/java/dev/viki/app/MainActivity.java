@@ -163,7 +163,7 @@ public final class MainActivity extends Activity {
     void requestNotifications(){new Bridge().requestNotificationPermission();}
     void requestPreciseAlarms(){new Bridge().requestExactAlarmPermission();}
     @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){super.onRequestPermissionsResult(request,permissions,results);NotificationScheduler.reschedule(this);BackupManager.schedule(this);if(BackupManager.due(this))BackupManager.enqueue(this,false,null);if(permissionSetup!=null)permissionSetup.refresh();web.evaluateJavascript("window.dispatchEvent(new Event('viki-native-resume'))",null);}
-    @Override public void onBackPressed(){web.evaluateJavascript("(()=>{const p=document.getElementById('settingsPage');if(p&&!p.hidden){document.getElementById('closeSettingsButton').click();return true;}return false;})()",value->{if(!"true".equals(value))super.onBackPressed();});}
+    @Override public void onBackPressed(){web.evaluateJavascript("(()=>{const editor=document.querySelector('dialog.stock-editor[open]');if(editor){editor.close();return true;}const p=document.getElementById('settingsPage');if(p&&!p.hidden){document.getElementById('closeSettingsButton').click();return true;}return false;})()",value->{if(!"true".equals(value))super.onBackPressed();});}
     private void error(String message){web.evaluateJavascript("window.dispatchEvent(new CustomEvent('viki-native-error',{detail:"+JSONObject.quote(message)+"}))",null);}
     private void openNotificationSettings(){startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName()));}
     final class Bridge {

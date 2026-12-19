@@ -75,6 +75,9 @@
             || (state.cashProfiles !== undefined && !Array.isArray(state.cashProfiles))) {
             throw new Error('Invalid local state: inventory/reminders must be arrays and presets/favoriteRules must be objects.');
         }
+        if (state.excludedFoods !== undefined && (!Array.isArray(state.excludedFoods) || !state.excludedFoods.every(text))) {
+            throw new Error('Invalid preset exclusions.');
+        }
         assertSafe(state);
         validateEntries(state);
         const copy = JSON.parse(JSON.stringify(state));

@@ -8,8 +8,15 @@ android {
         applicationId 'dev.viki.app'
         minSdk 26
         targetSdk 35
-        versionCode 6
-        versionName '0.4.2-beta'
+        versionCode 7
+        versionName '0.5.0-beta'
+    }
+    // Optional independent install for testing without the previous beta key.
+    if (project.hasProperty('qolPreview')) {
+        defaultConfig.applicationIdSuffix '.qol'
+        defaultConfig.manifestPlaceholders = [appLabel:'VIKI QOL']
+    } else {
+        defaultConfig.manifestPlaceholders = [appLabel:'VIKI Beta']
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     buildTypes { debug { debuggable false }; release { minifyEnabled false } }
@@ -18,7 +25,7 @@ android {
 
 tasks.register('bundleWebAssets', Sync) {
     from(rootProject.projectDir.parentFile) {
-        include 'index.html', 'viki-personality.js', 'viki-storage.js', 'viki-notifications.js', 'manifest.json', 'mobile-ui.js', 'mobile-ui.css', 'viki-inbox.js', 'viki-help.js', 'viki-data.js', 'viki-terminal.js', 'assets/**'
+        include 'index.html', 'viki-personality.js', 'viki-storage.js', 'viki-notifications.js', 'manifest.json', 'mobile-ui.js', 'mobile-ui.css', 'viki-inbox.js', 'viki-help.js', 'viki-data.js', 'viki-foods.js', 'viki-stock.js', 'viki-composer.js', 'viki-terminal.js', 'assets/**'
     }
     into layout.buildDirectory.dir('generated/web-assets')
 }

@@ -123,7 +123,7 @@
         if(section.dataset.category)return section.dataset.category;
         if(section.querySelector('#localStorageStatus,#supabaseUrl,#exportDataButton,#storageMode'))return 'storage';
         if(section.querySelector('#localNotificationsEnabled,#emailNotificationsEnabled,#reminderEmailsEnabled'))return 'alerts';
-        if(section.querySelector('#apiKey,#speechEnabled,#wakeWordEnabled,#customQuickCommand,#weatherLocation'))return 'assistant';
+        if(section.querySelector('#apiKey,#customQuickCommand,#weatherLocation'))return 'assistant';
         return 'advanced';
     }
     function buildSettings() {
@@ -153,7 +153,7 @@
         details.append(summary);const cloudTitle=cloud.querySelector('.config-title');const mode=$('storageMode').closest('.config-row'),modeHelp=$('storageModeHelp');
         details.append(mode,modeHelp);for(const child of [...cloud.childNodes])if(child!==cloudTitle)details.append(child);cloud.append(details);
         controls.append(search,tabs);page.querySelector('.settings-header').after(controls);
-        const empty=node('p','settings-empty','No settings found. Try “voice”, “backup”, or “notification”.');empty.id='settingsSearchEmpty';empty.hidden=true;grid.after(empty);
+        const empty=node('p','settings-empty','No settings found. Try “presets”, “backup”, or “notification”.');empty.id='settingsSearchEmpty';empty.hidden=true;grid.after(empty);
         search.oninput=filterSettings;
         new MutationObserver(()=>{if(!page.hidden){paintView('settings');filterSettings();}else if(document.body.dataset.vikiView==='settings')paintView(previousView);}).observe(page,{attributes:true,attributeFilter:['hidden']});
         updateThemeControls();filterSettings();
@@ -184,7 +184,7 @@
         if(view==='settings') {if(document.body.dataset.vikiView!=='settings')previousView=document.body.dataset.vikiView||'chat';root.setSettingsOpen?.(true);}
         else {
             previousView=view;root.setSettingsOpen?.(false);
-            if(view==='assets'||view==='reminders') {root.setRegistryView?.(view);$('registryTitleButton').textContent=view==='assets'?'Your inventory':'Notifications';}
+            if(view==='assets'||view==='reminders') root.setRegistryView?.(view);
         }
         paintView(view);
     }
@@ -196,7 +196,6 @@
         }
         document.body.append(nav);
         $('vikiLogo').addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();selectView('chat');},true);
-        $('registryTitleButton').addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();selectView(document.body.dataset.vikiView==='reminders'?'assets':'reminders');},true);
         $('openSettingsButton').addEventListener('click',()=>{previousView=document.body.dataset.vikiView||'chat';},true);
         const logo=$('vikiLogo');logo.removeAttribute('aria-controls');logo.removeAttribute('aria-expanded');logo.setAttribute('aria-label','VIKI home');logo.title='VIKI home';
         const caption=$('moneyIndicator');caption.classList.add('mobile-header-caption','header-cash-balance');document.querySelector('.header-left').append(caption);caption.hidden=false;
@@ -211,7 +210,7 @@
         source.classList.add('location-chips');
         $('filterCollapseButton').before(source);$('filterCollapseButton').querySelector('span').textContent='Search & filters';
         $('inventorySearch').placeholder='Search your inventory';
-        $('messageInput').placeholder='Add milk, 2 bread, and eggs…';
+        $('messageInput').placeholder='Add, move, used or VIKI…';
         document.querySelector('.send-btn').textContent='Send';
         document.querySelectorAll('.quick-cmd').forEach(button=>{button.textContent=button.textContent.charAt(0)+button.textContent.slice(1).toLowerCase();});
     }

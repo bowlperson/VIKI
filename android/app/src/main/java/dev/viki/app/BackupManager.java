@@ -61,6 +61,7 @@ final class BackupManager {
         JSONObject state=envelope.optJSONObject("state");if(state==null)state=envelope;
         JSONObject out=new JSONObject().put("schemaVersion",1)
             .put("viki_inventory_v2",state.getJSONArray("inventory")).put("viki_categories",state.getJSONObject("presets"))
+            .put("excludedFoods",state.optJSONArray("excludedFoods"))
             .put("favoriteRules",state.getJSONObject("favoriteRules")).put("reminders",state.getJSONArray("reminders"))
             .put("cashProfiles",state.optJSONArray("cashProfiles")==null?new org.json.JSONArray():state.getJSONArray("cashProfiles"))
             .put("modelSettings",new JSONObject());

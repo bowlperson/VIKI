@@ -1,38 +1,55 @@
-# VIKI
+# VIKI for Android
 
-VIKI (Virtual Inventory Keeper Intelligence) is a browser-based household inventory assistant for tracking nutritional assets, degradation timelines, locations, and quantities.
+VIKI tracks household groceries by batch, quantity, location and estimated time remaining. The Android app runs the mobile interface in a bundled WebView and saves inventory locally in SQLite.
 
-## Beta 0.4.1 polish
+## QOL preview · 0.5.0-beta
 
-Fullscreen now uses the hidden status-bar area, leaving one physical pixel above the viewport; visible system bars still receive safe insets. Pixel hardware verification remains required. The persistent Critical banner is replaced by a compact warning count next to VIKI. Cash uses a theme-aware digital display box. Item earnings keep their floating amount and sound but no coins/particles; game wins retain those effects. Notifications includes a Cash Games shortcut beside Export. Ten rapid VIKI taps show **Anna & Abel 's System** for ten seconds.
+[Download VIKI QOL](downloads/viki-qol.apk) · [SHA-256](downloads/viki-qol.apk.sha256)
 
-## Beta 0.4.0
+This debug-signed preview installs as `dev.viki.app.qol` alongside VIKI Beta. Each app has separate storage. To try your current inventory, export JSON from the original app and import it in **VIKI QOL → Settings → Storage**. Import replaces the preview’s local data. Keep the original app installed. The previous beta APK is unchanged.
 
-The downloadable package is now `downloads/viki-beta.apk`, version **0.4.0-beta**, signed with the existing development certificate for in-place upgrades. Beta naming does not establish physical-device validation or a production signing process.
+## Chat
 
-CyberPunk Red uses red framing, cyan secondary accents and warm yellow text, inspired by the supplied UI reference. All preset themes are immutable. Changing an appearance control copies the selected preset into Custom, previews locally, and requires **Save & confirm appearance** or confirmation when leaving Settings. Declining the exit confirmation restores the saved appearance. Selecting a preset restores its intended defaults.
+Type **add** and press Enter, or type **move** or **used** followed by Space. Tap a suggestion or use Space to accept it. **Help** opens examples on demand. Tapping an example fills the field for editing.
 
-Chat uses palette-aware terminal prompts, subtle CRT scanlines, a blinking block cursor, adjustable typing speed, and tap-to-skip enabled by default. Reduced motion displays responses immediately. Cash balance replaces the header tagline; four taps on VIKI trigger a palette-colored burst and display Anna + Abel for ten seconds. Controls are nonselectable, while chat text, editable fields and item details remain selectable.
+| Example | Result |
+| --- | --- |
+| `add (Milk: Shamrock -2, American Cheese: Kraft-5, Milk: Chocolate 2%) From (2) days ago` | Stores three distinct products with quantities 2, 5 and 1. The date applies to every item. |
+| `add (Eggs) From (1) week ago` | Starts the countdown a week earlier. |
+| `move (Milk: Shamrock) to (Freezer)` | Moves one selected batch. The current location is disabled. |
+| `used (Milk: Shamrock) (1)` | Deducts one unit. For a batch of one, omit the count. |
+| `used (Eggs) (all)` | Finishes the selected batch immediately. |
+| `What is expiring` | Shows expired items and items due within three days. |
+| `Full inventory` | Shows all batches, soonest first. |
+| `VIKI add two milks and move bread to the freezer` | Requests a powered proposal. Review it and reply CONFIRM or CANCEL. |
 
-Personal scheduled reminders and scheduled reminder emails have been retired. The Notifications view contains only notification and email activity history. Existing reminder alarms are canceled natively; recorded historical email activity is preserved in the inbox before the old schedules are cleared. Automated inventory degradation emails remain supported. Old backup schemas retain an empty reminders array for compatibility and cannot schedule reminders.
+Separate foods with a comma and one space. Before the colon, use the food name from the preset. After the colon, enter a brand or flavor. To add a count, press Space after the item and type a number after the dash. Select **Continue name** for a longer label. Tap **From…** or type **F** after the closing parenthesis and press Space. Enter a number, Space, **d** or **w**, then Space.
 
-## Earlier theme refinements (0.3.0)
+Preset additions save immediately. Missing foods prompt for shelf life in offline mode. With powered mode enabled, VIKI can request the missing details. Review unfamiliar foods before saving. Use the underlined names in completed results to edit a batch. Pending proposals have no edit links.
 
-Location filters and tags share theme-specific Fridge, Freezer, and Cupboard colors. Appearance lets you override each location, the main accent, and a separate secondary accent per theme; reset restores that theme's defaults. Mono changes accent effects to the main color while retaining location meaning. General text scales from 65–160%; VIKI chat has its own independent 65–180% slider. Cash and game results stay in their own interface and no longer post to VIKI chat.
+## Assets and presets
 
-## Mobile interface (0.2.0)
+Tap any row to edit the name, count, unit, location, category, date, shelf life, note or favorite. **Delete** removes that batch after confirmation. Location colors follow the current theme.
 
-[Mobile Settings preview](docs/mobile-settings.png)
+Check **Opened** to track an individual package. Review the opening time and use-within days before saving. VIKI separates one opened unit from the sealed quantity and uses the earlier of the original deadline and the opening deadline. The same estimate drives inventory, reports and alerts.
 
-VIKI now uses four phone-first views: **Chat**, **Assets**, **Reminders**, and **Settings**. The same interface remains available as HTML/PWA for computer testing. Location chips put Fridge, Freezer, and Cupboard above the asset filters. Settings has searchable Appearance, Storage, Alerts, Assistant, and Advanced categories, with a persistent Back control.
+**Settings → Advanced → Tags & Preset Info** searches 789 built-in grocery names by food, category or location. Tap a match to edit it. Changes apply to future additions. Backups store customizations and exclusions, with the base catalog supplied by the app.
 
-Appearance offers neon mint, electric violet, amber, custom colors with readability protection, installed font choices, text scaling, and reduced motion. No remote fonts or theme assets are fetched. Android defaults to immersive fullscreen with transient system bars revealed by an edge swipe. Native viewport margins protect the controls from the Pixel cutout, system bars, and keyboard. You can turn immersive mode off in Appearance.
+Planning references include [USDA FoodKeeper](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app) and the [cold food storage chart](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts). The catalog groups similar foods and uses editable estimates, including conservative reminders for dairy where guidance depends on a package date. Follow package instructions and safe temperature guidance. A countdown cannot establish that food is safe.
 
-Android shows a first-launch permission setup for notifications and precise alarms. Continue without alerts remains available; core local inventory needs neither permission. Reopen setup in Settings → Alerts. Selecting Enable notifications and granting permission also enables app alerts; skipping does not silently change an existing choice.
+**Notifications** keeps alerts and email activity readable after marking them read. Personal scheduled reminders are retired.
 
-The command field guide appears on first launch and once each local calendar day. Type **help** or tap Help to show it anytime, including while a confirmation is pending. Tapping an example fills the composer without sending it.
+## Android build
 
-**Reminders → History** archives delivered notifications and this app’s email sends/failures. Filter by unread, notifications, or email, mark read/unread, and reveal blurred read content. Opening an Android notification marks that occurrence read. Clearing read messages leaves scheduled reminders and delivery deduplication intact. This is not access to an email inbox. Previous notification history and recorded successful reminder emails migrate when their old data contains enough detail; missing old message bodies cannot be reconstructed.
+Install a full JDK 17 or later, Android SDK 35 and Build Tools 35.0.0. Set JAVA_HOME and ANDROID_HOME, then run the following from the repository root.
+
+```sh
+bash scripts/android-build.sh -PqolPreview testDebugUnitTest assembleDebug lintDebug
+```
+
+Omit `-PqolPreview` to build the original package ID. In-place updates require the original signing certificate. The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. See [Android development notes](android/README.md).
+
+For interface regression tests with Node and Chromium, run `npm ci` and `npm test`. Set CHROMIUM_PATH if Chromium is outside /usr/bin. Check cold launch, virtual keyboard composition, insets and native notifications on a physical phone before release.
 
 ### Storage location, usage, and weekly backups
 
@@ -45,55 +62,6 @@ Enable weekly backups explicitly. Android schedules battery-friendly approximate
 Manual Export/Import remains available even without a selected folder. The HTML version supports directory backups where the browser implements folder access, with checks only while VIKI is open; other browsers use ordinary downloads/uploads. Browser permissions may need renewal. Weekly copies have the same version-1 JSON format as manual exports; appearance and permission choices remain device-specific.
 
 Supabase support remains available but is not required or expanded in this update. On-device-only storage is the default.
-
-## Run the desktop HTML app
-
-VIKI shares one HTML/JavaScript interface between the browser version and the Android APK. Inventory, presets, favorites, reminders, and cash profiles save locally by default: IndexedDB in the browser and SQLite in Android. No account, Supabase project, AI service, or Google service is needed for core operation. New installations start in **NO_LLM mode**; unknown items ask for shelf-life days locally.
-
-From the repository root, run:
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
-```
-
-Open the locally served app in a modern browser. Keep the same hostname and port when returning: browser storage belongs to that origin. Only one writable tab per origin is allowed, preventing stale tabs from overwriting each other; close the first tab and reload the second to switch. The file is named `index.html` in lowercase. Serve over localhost or HTTPS for IndexedDB and the service worker; double-clicking a `file://` document is not the supported workflow.
-
-The service worker caches the app shell for offline browser use after the first successful load. Fonts use installed system fonts. Supporting browsers offer PWA installation; on iPhone/iPad use Safari's Share → **Add to Home Screen**. The APK bundles the same assets and does not need an initial website download.
-
-### Development checks
-
-Python 3 serves the app without an installation or build step. The test suite additionally uses Node.js and Playwright:
-
-```sh
-npm ci
-npx playwright install chromium
-npm test
-```
-
-`npm test` runs storage/planning tests and browser checks for local inventory, favorites, reminder creation, persistence, backups, notification duplicate suppression, and mocked optional Supabase transfers. `CHROMIUM_PATH` can select an installed Chromium executable instead of Playwright's downloaded browser. Browser tests do not establish Android or GrapheneOS behavior.
-
-## Android APK
-
-The native Java wrapper uses Android WebView, SQLite, AlarmManager, and notification channels. It has no Google Play Services, Firebase, advertising, or analytics dependency. It targets a Google-independent installation on devices such as a Pixel 7a running GrapheneOS; physical-device validation is still required.
-
-See [Android build and device checks](android/README.md) for toolchain, APK generation, signing, and device-test instructions. With Java 17 or newer and Android SDK 35 installed, run:
-
-```sh
-cd android
-./gradlew testDebugUnitTest assembleDebug
-```
-
-In the prepared cloud workspace, `npm run android:build` (or `bash scripts/android-build.sh`) selects the installed JDK/SDK and runs native tests, APK assembly, and lint. The helper also accepts individual Gradle task names.
-
-The build output is written to `android/app/build/outputs/apk/debug/app-debug.apk` relative to the repository root. The Android build copies the root web assets, so browser and APK development use the same application source. Rebuild the APK to include web changes. The downloadable beta uses the existing signing certificate; retain signing keys securely for future updates.
-
-The initial APK does not request microphone access and does not provide browser voice recognition or background wake-word listening. Optional hosted integrations use HTTPS; cleartext local Ollama access is not supported by this APK.
-
-### Downloading the test APK
-
-The deployed website serves the beta APK at `downloads/`, with its SHA-256 checksum and installation notes. The same files are committed in [downloads](downloads/) so the testing build is accessible from GitHub before deployment. This is a beta build using the existing development signing certificate.
-
-Pages publishes from `main`; merge this branch and let the existing Pages workflow finish to publish the web app and APK download together. `bash scripts/stage-site.sh` prepares the same public files locally, verifying the APK checksum and excluding source tooling and build caches. When updating the downloadable APK, replace `downloads/viki-debug.apk` and its checksum together.
 
 ## Local data and backups
 
@@ -117,24 +85,16 @@ Never enter a `service_role` key. The password is used for sign-in and is not pe
 
 ## Local notifications and reminders
 
-Open **Settings → On-device Notifications** and enable alerts explicitly. Choose daily summaries, item milestones, and scheduled reminders independently, then select **SAVE_NOTIFICATIONS**.
+Open **Settings → On-device Notifications** and enable alerts explicitly. Choose daily summaries, item milestones, or both, then select **SAVE_NOTIFICATIONS**.
 
 - Daily summaries use the device's local time and list items with three days or less remaining, including expired stock. Empty summaries are skipped. Keeping daily summaries enabled deliberately repeats that daily review.
 - Optional item milestones fire once per inventory batch/shelf-life revision at 30%, 15%, and expiration. Percentage warnings apply only when more than three days remain. Catch-up chooses the most recent crossed milestone rather than sending every old stage; delivery history prevents the same stage repeating hourly.
-- Scheduled reminders retain their Tucson/Phoenix time semantics and can repeat daily, weekly, or monthly. Local delivery does not depend on email delivery or Supabase.
-- **Seen** acknowledges a delivered occurrence; **Snooze** requests one follow-up the next day. Deleting an item/reminder cancels its pending schedule. Editing its shelf-life timeline can create a new set of milestones.
 
 Android persists schedules and delivery history in SQLite and schedules the next needed alarm instead of polling hourly. Grant notification permission to display alerts. **ALLOW_PRECISE_REMINDERS** opens Android's separate exact-alarm access setting; with that access the scheduler uses alarms allowed during Doze. Without it, scheduling is approximate and may be delayed. Android's own alarm limits still apply; exact-alarm access is not an unconditional delivery guarantee.
 
 The app restores schedules after reboot, app updates, and clock/timezone changes. Storage is credential-protected: reboot recovery occurs after the first unlock. Powering off, force-stopping the app, revoking permissions, or disabling notifications can prevent delivery. Open VIKI again after a force-stop. Test locked-screen and extended-idle delivery on the actual target phone before relying on important reminders.
 
 The APK declares `INTERNET` for optional integrations, `POST_NOTIFICATIONS` for visible alerts, `RECEIVE_BOOT_COMPLETED` to restore schedules, and `SCHEDULE_EXACT_ALARM` for optional precise delivery. It does not request Google account, contacts, SMS, location, microphone, broad storage, or unrestricted battery access.
-
-In the HTML version, reminder checks and notifications operate only while VIKI is open, and background tabs may be throttled. There is no browser closed-tab scheduling guarantee. Android's notification shade supplies native actions; browser notification history in Settings supplies Seen/Snooze controls.
-
-## Date and time behavior
-
-VIKI derives the current date and time from the browser device with `new Date()`. The synchronized device timestamp is visible in the header and is used for degradation calculations, added dates, last-used dates, and AI context. Existing `addedDate` values are preserved unless an explicit edit action changes them.
 
 ## Filters and sorting
 
@@ -177,58 +137,12 @@ Supported actions are validated before being applied:
 
 VIKI receives a persistent identity system prompt and recent conversation context on every model request. Venice requests automatically enable web search and citations when the model determines that current information is needed, allowing VIKI to answer forecast, headline, and other live-information questions. Local Ollama can answer from its own knowledge but does not gain a web-search backend from VIKI.
 
-VIKI can propose changes to registry content, filters, the unknown-item fallback, matching priority, and voice settings. Registry removals, consumption, modifications, and application-setting changes are staged for explicit Operator confirmation before they execute. Browser and operating-system security boundaries remain in force: this web application cannot edit the Windows registry, arbitrary system files, or settings outside its own browser storage.
-
-If an action is rejected, VIKI displays an error and does not silently mutate unrelated inventory data.
-
-## Conversation and sorting rules
-
-Where browser speech recognition is available, VIKI executes its transcripts immediately, so voice capture does not require a separate confirmation control. Confirmations that are still appropriate for destructive or ambiguous operations happen in the conversation: reply with the requested value, `CONFIRM`, or `CANCEL`.
-
-To queue several additions, use one natural list, for example: `add milk, 2 bread, and eggs`. VIKI recognizes the commas and conjunction, recalls every item on its own line, and waits without changing the registry. Reply `CONFIRM` to add the entire list, `CANCEL` to add nothing, or send a complete revised comma-separated list to adjust names or quantities. VIKI repeats a revised list for confirmation and, after adding, repeats only the final item list.
-
-New items do not require a location or quantity. Quantity defaults to one. Every single-item or batch addition first searches **Tags & Preset Info** by canonical name and tag keywords, even when an LLM is enabled. Preset matches always win and do not invoke an LLM.
-
 Historical additions accept `today`, `yesterday`, and relative day phrases such as `add eggs from two days ago` or `add 3 milk. I bought it two days ago`. Purchase/storage attribution clauses are removed before the item name is normalized, so the latter stores the asset as `milk`, not `milk i bought it`. VIKI stores the derived historical timestamp and calculates degradation from that actual stored date. For example, an item with a seven-day shelf life entered as stored two days ago displays approximately five days remaining. Explicitly dated stock is kept as a separate batch from same-name stock received on another date so each batch retains the correct degradation timeline.
-
-Local parsing runs before powered enrichment for both single- and multi-item additions. Only items missing from Tags & Preset Info are sent for powered storage/category/shelf-life determination. Malformed commands and other local command errors can still be sent with the original request to VIKI for a “Did you mean…” review; any proposed corrective action is staged until confirmation.
-
-Enable **NO_LLM mode** in Settings during a Venice, Ollama, API, or network outage. VIKI skips powered requests immediately. Unfamiliar items never receive a hard-coded fallback: VIKI asks the Operator for shelf-life days and saves the answer into Tags & Preset Info.
-
-Unit-removal phrases such as `remove 3 eggs`, `used 3 eggs`, `tossed 3 eggs`, and `threw away 3 eggs` reduce the stored quantity instead of deleting the entire item. VIKI shows the exact registry spelling, requested quantity, and projected remainder before confirmation. `Remove eggs` and `remove all eggs` mean the full stored quantity and always require confirmation. If a name does not exactly match the registry, VIKI suggests the closest spelling or asks for the exact name again; it does not change inventory until the spelling and removal are confirmed.
-
-When an item has no preset/tag match, VIKI automatically uses the configured powered service to determine its location, category, and shelf life. It saves that result as a new preset and then asks for final confirmation; there is no POWERED-versus-DEFAULT question. If powered inference is disabled or unavailable, VIKI asks how many shelf-life days to use, saves the answer as a reusable preset, and then presents the final addition review. In a batch, known items retain their presets while this process runs only for missing items.
 
 Use `analyze ITEM` for a web-supported shelf-life review. Inventory cards do not trigger analysis when selected. If current sources suggest that the stored total timeline is wrong, VIKI shows the current and proposed timelines and their calculated days remaining, then waits for confirmation. Analysis can update only `shelfLife`; it explicitly preserves `addedDate`, quantity, and location.
 
 VIKI remains the conversational identity when a request needs model-powered interpretation. During that processing the header and response label display `VIKI [POWERED]`, without presenting a separate assistant persona. Approximate commands can be resolved with a natural “Did you mean…?” question and confirmed by replying `yes`. Common variants such as `delete everything`, `remove all items`, `clear the whole inventory`, and `wipe all assets` request a full registry clear and always require confirmation before any data is removed.
 
-## Voice output and quick editing
-
-VIKI speaks assistant and powered responses with the browser Web Speech Synthesis API. The `VOICE ON` / `VOICE OFF` control beside the chat input immediately mutes playback and stops queued speech. Settings provide a persistent speech enable switch, installed system voice selection, rate, and volume. Available voices depend on the browser and operating system; unsupported browsers continue to display text normally.
-
-The chat shortcuts provide direct access to reminder creation, degradation status, and the full registry. The **CUSTOM** shortcut sends the exact message configured under **Settings → Custom**; it does nothing when that setting is blank.
-
 The **DAILY** shortcut sends the exact `Daily briefing` command. That exact command retrieves only the current day's conditions, high, low, and precipitation from Open-Meteo, followed by six recent world stories from The Guardian Open Platform with each article's headline, source, date, and summary. It renders once under **DAILY BRIEFING** directly from verified API fields and never invokes the language model. Under **Settings → Daily Briefing APIs**, configure the location, choose Fahrenheit (the default) or Celsius, and enter the Guardian developer key. Other weather phrasings—including `what's the weather tomorrow?` and the apostrophe-free `whats the weather tomorrow?`—retrieve the required Open-Meteo forecast days before the configured language model responds. Other briefing and headline requests similarly use fresh Guardian data. After a briefing, commands such as `read article 5`, `expand on article 2`, or `summarize article 1` send only the selected article's full Guardian text to the model for a detailed original summary; VIKI reports when API data or article text is unavailable rather than inventing details.
 
-The separate **Wake Word** settings enable hands-free speech recognition, use `VIKI` (pronounced “Vicky”) by default, and allow a custom wake name. The silence timeout defaults to four seconds and can be set from 1–30 seconds. Say the wake word followed by a command, or say the wake word alone and speak after the visual/audio signal. After the configured silence interval, the recognition session stops; while wake-word mode is enabled, VIKI resumes monitoring where the browser permits it. Microphone permission and Web Speech Recognition support are required, and mobile browsers may suspend listening when the PWA is backgrounded or the screen is locked.
-
-Submitting a new message immediately cancels current and queued speech. Responses from an older in-flight command are ignored after a newer command begins, so the newest VIKI response receives audio priority.
-
-Long-press or long-click an asset quantity or degradation timer to enter a replacement value through the conversation. Keyboard users can focus either value and press Enter or Space. Quantity accepts zero or a positive decimal, while degradation timelines must be greater than zero.
-
-Select the registry lock to open the asset registry as a full-page manual editor. Editable entries retain the normal asset-card structure and provide fields for names, quantities, units, categories, locations, shelf-life days, and stored date/time. **REMOVE** marks a card for deletion, **RESTORE** reverses that choice, and **SAVE** validates and persists all edits and removals together. Future stored dates are rejected. Selecting the unlocked icon discards unsaved edits. **EXPORT** downloads the same complete JSON backup available in Settings. While the page remains open, degradation values refresh every minute and again whenever the tab becomes visible, with remaining days always derived from the stored date plus total shelf life.
-
-Every asset card displays both its days remaining and percentage of total shelf life remaining. The indicator continuously shifts from green toward orange and becomes red at 30% or less. This proportional threshold means, for example, that an item with a 180-day timeline becomes red at 54 days remaining rather than waiting for a fixed short-day warning.
-
-Each card also has a pixel-style heart. Favoriting an item saves its current shelf-life duration as that item name’s custom degradation rule. Future additions with that name always use the custom duration and ask only for final confirmation while identifying the favorited custom setting. Unfavoriting removes the saved rule when no other batch of that item remains favorited.
-
 Settings include optional EmailJS degradation alerts. When enabled and fully configured, VIKI sends a one-time alert when an asset displays exactly 30% remaining and another one-time alert when it displays exactly 15% remaining, but only while more than three days remain. These percentage milestones do not fire merely because an asset is below either percentage, and they are suppressed at three days or less to avoid duplicating the short-term alert. VIKI continues to send one alert per item/day for assets with fewer than four days remaining, including degraded assets, until the item is removed from inventory. Supply recipient addresses plus an EmailJS service ID, template ID, and public key; the template receives `to_email`, `item_name`, `quantity`, `location`, `days_left`, `percentage_remaining`, `alert_type`, and `message`. EmailJS browser public keys are supported, but Twilio SendGrid secret API keys must remain on a trusted server and must not be placed in this browser application.
-
-Open **Settings** in the application header to edit the AI configuration, tag matching priority, unknown-item fallback, data tools, and preset rules in this format:
-
-```text
-food name | tag one, tag two | category | fridge | 7
-```
-
-The matching priority can prefer exact food names or tags. Preset names, tags, categories, locations, shelf lives, inventory, and favorite rules save in the local database. They are included in explicit optional Supabase copy transfers. Device-only UI preferences and service credentials remain in browser storage.

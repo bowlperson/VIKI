@@ -15,7 +15,6 @@
         pending = result;
         return result;
     }
-    const revealed = new Set();
     const value = (input, max = 8000) => String(input ?? '').slice(0, max);
 
     function normalizeEntry(input) {
@@ -121,7 +120,6 @@
             if (native.markNotificationRead(entry.nativeEventId, entry.nativeOccurrence, Boolean(read)) === false) throw new Error('Android could not save the read state.');
         }
         state().inbox = current.map(item => item.id === id ? { ...item, read: Boolean(read) } : item);
-        revealed.delete(id);
         try { await save(); render(); }
         catch (error) { state().inbox = current; report(error); throw error; }
     }
@@ -132,7 +130,6 @@
             if (root.VikiNative?.markNotificationRead && root.VikiNative.markNotificationRead(entry.nativeEventId, entry.nativeOccurrence, true) === false) throw new Error('Android could not save the read state.');
         }
         state().inbox = current.map(entry => ({ ...entry, read: true }));
-        revealed.clear();
         try { await save(); render(); }
         catch (error) { state().inbox = current; report(error); throw error; }
     }
@@ -198,18 +195,7 @@
             const message = node('div', 'viki-inbox-message');
             message.append(node('h3', '', entry.title), node('p', '', entry.body));
             if (entry.recipients?.length) message.append(node('p', 'viki-inbox-recipients', `To: ${entry.recipients.join(', ')}`));
-            const concealed = entry.read && !revealed.has(entry.id);
-            message.style.filter = concealed ? 'blur(5px)' : '';
-            message.style.userSelect = concealed ? 'none' : '';
-            message.setAttribute('aria-hidden', String(concealed));
-            card.classList.toggle('is-revealed', !concealed);
             const actions = node('div', 'viki-inbox-actions');
-            if (entry.read) {
-                actions.append(button(concealed ? 'Reveal read message' : 'Hide read message', () => {
-                    if (revealed.has(entry.id)) revealed.delete(entry.id); else revealed.add(entry.id);
-                    render();
-                }));
-            }
             actions.append(button(entry.read ? 'Mark unread' : 'Mark read', () => enqueue(() => markRead(entry.id, !entry.read))));
             card.append(meta, message, actions); list.append(card);
         }
@@ -256,7 +242,7 @@
         const allRead = button('Mark all read', () => enqueue(markAllRead)); allRead.id = 'inboxMarkAllReadButton';
         const clear = button('Clear read', () => enqueue(clearRead)); clear.id = 'inboxClearReadButton';
         toolbar.append(filter, allRead, clear); panel.append(toolbar);
-        panel.append(node('p', 'config-help', 'Read message contents are blurred. Reveal them when needed. Email entries track this app’s sends and failures; VIKI does not read your mailbox.'));
+        panel.append(node('p', 'config-help', 'Read messages appear in gray. Email entries track this app’s sends and failures; VIKI does not read your mailbox.'));
         errorLabel = node('p', 'config-help'); errorLabel.id = 'inboxStatus'; errorLabel.setAttribute('role', 'status'); panel.append(errorLabel);
         list = node('div', 'viki-inbox-list'); list.id = 'inboxList'; panel.append(list);
         tabs = root.document.getElementById('reminderInboxTabs');
